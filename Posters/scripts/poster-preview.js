@@ -222,7 +222,68 @@
         }
       });
 
-      // 4. Check .subcard and .json-contract-card for empty bottom space or overflow
+      // 4. Check single-line card headers/subtitles & anti-orphan hero lines
+      function getVisualLines(el) {
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        const wordRects = [];
+        let node;
+        while ((node = walker.nextNode())) {
+          const text = node.textContent;
+          const re = /\S+/g;
+          let m;
+          while ((m = re.exec(text)) !== null) {
+            const range = document.createRange();
+            range.setStart(node, m.index);
+            range.setEnd(node, m.index + m[0].length);
+            const rect = range.getClientRects()[0];
+            if (rect && rect.width > 0 && rect.height > 0) {
+              wordRects.push({ word: m[0], top: rect.top, height: rect.height });
+            }
+          }
+        }
+        const lines = [];
+        for (const item of wordRects) {
+          const last = lines[lines.length - 1];
+          if (!last || Math.abs(item.top - last.top) > Math.max(2, item.height * 0.45)) {
+            lines.push({ top: item.top, words: [item.word] });
+          } else {
+            last.words.push(item.word);
+          }
+        }
+        return lines.map((l) => l.words);
+      }
+
+      const singleLineSelectors = [
+        '.card-title',
+        '.subcard-subtitle',
+        '.stat-label',
+        '.poster-brand-title',
+        '.poster-brand-subtitle',
+        '.poster-meta-title',
+        '.poster-meta-subtitle',
+      ].join(', ');
+      canvas.querySelectorAll(singleLineSelectors).forEach((el) => {
+        const lines = getVisualLines(el);
+        if (lines.length > 1) {
+          issues.push(
+            `${label}: "${el.textContent.trim()}" wraps to ${lines.length} lines — card/header titles and subtitles must fit on a single line`
+          );
+        }
+      });
+
+      canvas.querySelectorAll('.hero-headline, .hero-headline + .prose').forEach((el) => {
+        const lines = getVisualLines(el);
+        if (lines.length > 1) {
+          const lastCount = lines[lines.length - 1].length;
+          if (lastCount < 3) {
+            issues.push(
+              `${label}: Last line of "${el.textContent.trim().slice(0, 48)}..." only has ${lastCount} word(s) ("${lines[lines.length - 1].join(' ')}") — must have at least 3 words`
+            );
+          }
+        }
+      });
+
+      // 5. Check .subcard and .json-contract-card for empty bottom space or overflow
       const subcards = canvas.querySelectorAll('.subcard');
       subcards.forEach((sc, sIdx) => {
         const scNatural = getNaturalContentHeight(sc);
