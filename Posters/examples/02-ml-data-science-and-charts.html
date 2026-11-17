@@ -135,21 +135,36 @@
                 <span class="badge badge--error">chiller: OFF</span>
               </div>
 
-              <div class="chart-svg-container">
-                <svg viewBox="0 0 1160 240" preserveAspectRatio="none">
-                  <line x1="65" y1="30" x2="1140" y2="30" stroke="#EAEAEA" stroke-width="1.5"/>
-                  <line x1="65" y1="100" x2="1140" y2="100" stroke="#EAEAEA" stroke-width="1.5"/>
-                  <line x1="65" y1="170" x2="1140" y2="170" stroke="#EAEAEA" stroke-width="1.5"/>
-
-                  <text x="4" y="38" class="chart-axis-label">28°C</text>
-                  <text x="4" y="108" class="chart-axis-label">24°C</text>
-                  <text x="4" y="178" class="chart-axis-label">20°C</text>
-
-                  <line x1="65" y1="72" x2="1140" y2="72" stroke="#EAEAEA" stroke-width="6" stroke-dasharray="14 12"/>
-                  <path d="M65 158 C 220 150, 380 164, 540 152 C 700 144, 840 148, 960 110 C 1020 75, 1080 35, 1120 24" fill="none" stroke="#F36E25" stroke-width="6" stroke-linecap="round"/>
-                  <circle cx="1120" cy="24" r="10" fill="#F36E25"/>
-                  <circle cx="1120" cy="24" r="20" fill="rgba(243, 110, 37, 0.2)"/>
-                </svg>
+              <div class="chart-plot-grid">
+                <div class="chart-y-axis">
+                  <span>28°C</span>
+                  <span>24°C</span>
+                  <span>20°C</span>
+                </div>
+                <div class="chart-plot-area">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="ex2ChartGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#F36E25" stop-opacity="0.20"/>
+                        <stop offset="100%" stop-color="#F36E25" stop-opacity="0.02"/>
+                      </linearGradient>
+                    </defs>
+                    <line x1="0" y1="0" x2="100" y2="0" stroke="#EAEAEA" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+                    <line x1="0" y1="50" x2="100" y2="50" stroke="#EAEAEA" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+                    <line x1="0" y1="100" x2="100" y2="100" stroke="#EAEAEA" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+                    <line x1="0" y1="38" x2="100" y2="38" stroke="#BDBDBD" stroke-width="2" stroke-dasharray="8 8" vector-effect="non-scaling-stroke"/>
+                    <polygon points="0,88 18,84 36,90 54,82 72,80 86,58 100,8 100,100 0,100" fill="url(#ex2ChartGrad)"/>
+                    <polyline points="0,88 18,84 36,90 54,82 72,80 86,58 100,8" fill="none" stroke="#F36E25" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                  </svg>
+                  <span class="chart-dot" style="left: 100%; top: 8%; width: 18px; height: 18px; background: #F36E25; border-color: #FFFFFF; box-shadow: 0 0 0 8px rgba(243, 110, 37, 0.22);"></span>
+                </div>
+                <div class="chart-x-axis">
+                  <span>#01</span>
+                  <span>#04</span>
+                  <span>#08</span>
+                  <span>#12</span>
+                  <span>#15</span>
+                </div>
               </div>
             </div>
 

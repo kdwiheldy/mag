@@ -298,13 +298,21 @@
         }
       });
 
-      // 4b. Check architecture/pipeline diagrams have real connectors (not floating disconnected boxes)
+      // 4b. Check architecture/pipeline diagrams have real connectors & charts don't stretch text/circles
       canvas.querySelectorAll('.arch-canvas').forEach((ac, aIdx) => {
         const zones = ac.querySelectorAll('.arch-zone, .arch-stage');
-        const hasConnectors = ac.querySelector('.arch-connector-row, .arch-stage-arrow, .arch-step-arrow, svg line, svg path');
+        const hasConnectors = ac.querySelector('.arch-connector-row, .arch-flow-connector, .arch-stage-arrow, .arch-step-arrow, svg line, svg path');
         if (zones.length > 1 && !hasConnectors) {
           issues.push(
-            `${label} [Architecture #${aIdx + 1}]: Has ${zones.length} zones/stages with no connecting arrows or flow lines (.arch-stage-arrow / .arch-connector-row)`
+            `${label} [Architecture #${aIdx + 1}]: Has ${zones.length} zones/stages with no connecting arrows or flow lines (.arch-stage-arrow / .arch-flow-connector)`
+          );
+        }
+      });
+
+      canvas.querySelectorAll('svg[preserveAspectRatio="none"]').forEach((svgEl, sIdx) => {
+        if (svgEl.querySelector('text, circle')) {
+          issues.push(
+            `${label} [Chart #${sIdx + 1}]: SVG with preserveAspectRatio="none" contains <text> or <circle> (distorts text/ovals) — use .chart-plot-grid with HTML axes and .chart-dot instead`
           );
         }
       });
