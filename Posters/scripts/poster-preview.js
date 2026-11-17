@@ -298,6 +298,17 @@
         }
       });
 
+      // 4b. Check architecture/pipeline diagrams have real connectors (not floating disconnected boxes)
+      canvas.querySelectorAll('.arch-canvas').forEach((ac, aIdx) => {
+        const zones = ac.querySelectorAll('.arch-zone, .arch-stage');
+        const hasConnectors = ac.querySelector('.arch-connector-row, .arch-stage-arrow, .arch-step-arrow, svg line, svg path');
+        if (zones.length > 1 && !hasConnectors) {
+          issues.push(
+            `${label} [Architecture #${aIdx + 1}]: Has ${zones.length} zones/stages with no connecting arrows or flow lines (.arch-stage-arrow / .arch-connector-row)`
+          );
+        }
+      });
+
       // 5. Check .subcard and .json-contract-card for empty bottom space or overflow
       const subcards = canvas.querySelectorAll('.subcard');
       subcards.forEach((sc, sIdx) => {
