@@ -184,6 +184,16 @@
         }
       });
 
+      function getBottomClearancePx(el) {
+        const children = Array.from(el.children);
+        if (children.length === 0 || el.offsetHeight === 0) return Infinity;
+        const last = children[children.length - 1];
+        const elRect = el.getBoundingClientRect();
+        const lastRect = last.getBoundingClientRect();
+        const scaleY = elRect.height / el.offsetHeight || 1;
+        return (elRect.bottom - lastRect.bottom) / scaleY;
+      }
+
       // 3. Validate every Level 1 .card has a .card-icon beside its .card-title
       const level1Cards = canvas.querySelectorAll('.card');
       level1Cards.forEach((card, kIdx) => {
@@ -207,13 +217,18 @@
           const naturalH = getNaturalContentHeight(card);
           const slack = card.clientHeight - naturalH;
           card.setAttribute('data-slack-px', Math.round(slack));
+          const titleText = headerEl ? headerEl.textContent.trim() : `Card #${kIdx + 1}`;
+          const padBottom = parseFloat(window.getComputedStyle(card).paddingBottom) || 0;
+          const bottomClearance = getBottomClearancePx(card);
           if (card.scrollHeight > card.clientHeight + 2) {
-            const titleText = headerEl ? headerEl.textContent.trim() : `Card #${kIdx + 1}`;
             issues.push(
               `${label} [${titleText}]: Content overflows card by ${card.scrollHeight - card.clientHeight}px`
             );
+          } else if (bottomClearance < padBottom - 4) {
+            issues.push(
+              `${label} [${titleText}]: Content sits too close to card bottom (${Math.round(bottomClearance)}px clearance, expected >= ${Math.round(padBottom)}px)`
+            );
           } else if (!isSocialMarketing && slack > 28) {
-            const titleText = headerEl ? headerEl.textContent.trim() : `Card #${kIdx + 1}`;
             const approxLines = Math.max(1, Math.round(slack / 45));
             issues.push(
               `${label} [${titleText}]: Has ${Math.round(slack)}px of empty bottom space (~${approxLines} line(s) of 32px text needed)`

@@ -93,10 +93,11 @@ Every slide (`<section class="poster-canvas">`) MUST obey these exact dimensions
    - Outer container: `.json-contract-card` (`#F0F0F0`, `2px solid #EAEAEA`, `rounded: 36px`, `p: 24px`).
    - Inner code box: `.json-code-box` (`#FFFFFF`, `1.5px dashed #242529`, `rounded: 36px`, `p: 24px`, `24px Geist Mono SemiBold`, keys in `.json-key` `#6BC785`, types in `.json-type` `#FF584D`).
 6. **Flexible Fonts & Brand Colors (Not Fixed):**
-   - `Inter` and `Geist Mono` are only the defaults. Any slide or project can load its own fonts (via Google Fonts `<link>` or `@font-face`) and override `--font-sans`, `--font-display` (for headlines/card titles), `--font-mono`, and `--primary` / `--primary-tint` on `.poster-canvas`.
-7. **Single-Line Card Headers & Anti-Orphan Display Lines (MANDATORY):**
+   - `Inter` and `Geist Mono` are only the defaults. Any slide or project can load its own fonts (via Google Fonts `<link>` or `@font-face`) and override `--font-sans`, `--font-display` (for headlines/card titles/main `.stat-value` KPIs), `--font-mono` (reserved for badges/code/JSON, never main KPI `.stat-value`s), and `--primary` / `--primary-tint` on `.poster-canvas`.
+7. **Single-Line Card Headers, Anti-Orphan Display Lines & Bottom Padding Clearance (MANDATORY):**
    - **Card Header Titles & Subtitles Must Stay Single-Line:** Every `.card-title`, `.subcard-subtitle`, `.stat-label`, and top header title/subtitle MUST be concise enough to fit on a **single line** without wrapping onto a second line.
    - **No Orphan Trailing Lines on Hero / Large Display Text:** Large display titles (`.hero-headline`, `.hero-headline--md`, `.hero-headline--sm`) may wrap onto 2+ lines, **but the last line MUST contain at least 3 words** so it never leaves a 1–2 word orphan with empty trailing space (e.g., avoid `"Conquer the Tes Koran Under Real\nPressure."`). Any subtitle below a hero title should fit on 1 line, or likewise have at least 3 words on its last line.
+   - **Preserve Card Bottom Padding Clearance:** Content inside every `.card` and `.subcard` must leave at least the card's `padding-bottom` (`36px` on `.card`, `24px` on `.subcard`) clear above the bottom border—never let text or inner boxes crowd the bottom edge.
 
 ---
 

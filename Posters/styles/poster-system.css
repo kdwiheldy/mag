@@ -906,12 +906,16 @@ body {
 }
 
 .stat-value {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: var(--fs-hero); /* 72px */
   font-weight: 600;
   line-height: var(--lh-hero);
   letter-spacing: var(--ls-hero);
   color: var(--primary);
+}
+
+.stat-value--mono {
+  font-family: var(--font-mono);
 }
 
 .stat-value--dark {
