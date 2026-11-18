@@ -185,19 +185,22 @@
     .s63-tile-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px 20px;
+      grid-auto-rows: 1fr;
+      gap: 16px;
       flex: 1 1 0%;
-      align-content: center;
+      align-content: stretch;
     }
 
     .s63-tile {
+      width: 100%;
+      height: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       gap: 10px;
-      padding: 10px 8px;
+      padding: 12px 10px;
       border-radius: 16px;
       background: #FAFAFA;
       border: 1px solid #F0F0F0;
@@ -205,8 +208,7 @@
 
     .s63-tile--span2 {
       grid-column: 1 / -1;
-      width: 56%;
-      justify-self: center;
+      width: 100%;
     }
 
     .s63-tile--hero {
@@ -300,15 +302,15 @@
         <!-- 1. Cameras Stack -->
         <div class="s63-cam-stack">
           <div class="s63-pill-node">
-            <span class="s63-icon" data-ph="camera" data-variant="fill" data-color="#242529"></span>
+            <span class="s63-icon" data-ph="camera" data-color="#242529"></span>
             <span>Camera</span>
           </div>
           <div class="s63-pill-node">
-            <span class="s63-icon" data-ph="camera" data-variant="fill" data-color="#242529"></span>
+            <span class="s63-icon" data-ph="camera" data-color="#242529"></span>
             <span>Camera</span>
           </div>
           <div class="s63-pill-node">
-            <span class="s63-icon" data-ph="camera" data-variant="fill" data-color="#242529"></span>
+            <span class="s63-icon" data-ph="camera" data-color="#242529"></span>
             <span>Camera</span>
           </div>
         </div>
@@ -333,7 +335,7 @@
             <span class="s63-opt-pill">optional</span>
           </div>
           <div class="s63-tile s63-tile--hero">
-            <span class="s63-icon s63-icon--lg" data-ph="scan" data-variant="duotone" data-color="#F36E25"></span>
+            <span class="s63-icon s63-icon--lg" data-ph="scan" data-color="#F36E25"></span>
             <span class="s63-tile-label">Object<br/>Detection</span>
           </div>
         </div>
@@ -354,19 +356,19 @@
           </div>
           <div class="s63-tile-grid">
             <div class="s63-tile">
-              <span class="s63-icon s63-icon--md" data-ph="monitor" data-variant="duotone" data-color="#F36E25"></span>
+              <span class="s63-icon s63-icon--md" data-ph="monitor" data-color="#F36E25"></span>
               <span class="s63-tile-label">HMI for Control</span>
             </div>
             <div class="s63-tile">
-              <span class="s63-icon s63-icon--md" data-ph="arrow-circle-down" data-variant="duotone" data-color="#242529"></span>
+              <span class="s63-icon s63-icon--md" data-ph="arrow-circle-down" data-color="#242529"></span>
               <span class="s63-tile-label">Modbus Handler</span>
             </div>
             <div class="s63-tile">
-              <span class="s63-icon s63-icon--md" data-ph="gear" data-variant="duotone" data-color="#F36E25"></span>
+              <span class="s63-icon s63-icon--md" data-ph="gear" data-color="#F36E25"></span>
               <span class="s63-tile-label">Condition Monitoring</span>
             </div>
             <div class="s63-tile">
-              <span class="s63-icon s63-icon--md" data-ph="clock" data-variant="duotone" data-color="#242529"></span>
+              <span class="s63-icon s63-icon--md" data-ph="clock" data-color="#242529"></span>
               <span class="s63-tile-label">Execution on Schedule</span>
             </div>
           </div>
@@ -389,15 +391,15 @@
           </div>
           <div class="s63-tile-grid">
             <div class="s63-tile">
-              <span class="s63-icon s63-icon--md" data-ph="eye" data-variant="duotone" data-color="#242529"></span>
+              <span class="s63-icon s63-icon--md" data-ph="eye" data-color="#242529"></span>
               <span class="s63-tile-label">Online Monitoring</span>
             </div>
             <div class="s63-tile">
-              <span class="s63-icon s63-icon--md" data-ph="database" data-variant="duotone" data-color="#F36E25"></span>
+              <span class="s63-icon s63-icon--md" data-ph="database" data-color="#F36E25"></span>
               <span class="s63-tile-label">Centralized Storage</span>
             </div>
             <div class="s63-tile s63-tile--span2">
-              <span class="s63-icon s63-icon--md" data-ph="file-text" data-variant="duotone" data-color="#242529"></span>
+              <span class="s63-icon s63-icon--md" data-ph="file-text" data-color="#242529"></span>
               <span class="s63-tile-label">Report Generator</span>
             </div>
           </div>
@@ -419,19 +421,19 @@
           </div>
           <div class="s63-tile-grid">
             <div class="s63-tile">
-              <span class="s63-icon s63-icon--md" data-ph="warning" data-variant="duotone" data-color="#F36E25"></span>
+              <span class="s63-icon s63-icon--md" data-ph="warning" data-color="#F36E25"></span>
               <span class="s63-tile-label">See Report Details</span>
             </div>
             <div class="s63-tile">
-              <span class="s63-icon s63-icon--md" data-ph="squares-four" data-variant="duotone" data-color="#F36E25"></span>
+              <span class="s63-icon s63-icon--md" data-ph="squares-four" data-color="#F36E25"></span>
               <span class="s63-tile-label">Manage Devices</span>
             </div>
             <div class="s63-tile">
-              <span class="s63-icon s63-icon--md" data-ph="users" data-variant="duotone" data-color="#F36E25"></span>
+              <span class="s63-icon s63-icon--md" data-ph="users" data-color="#F36E25"></span>
               <span class="s63-tile-label">Manage Users</span>
             </div>
             <div class="s63-tile">
-              <span class="s63-icon s63-icon--md" data-ph="camera" data-variant="fill" data-color="#242529"></span>
+              <span class="s63-icon s63-icon--md" data-ph="camera" data-color="#242529"></span>
               <span class="s63-tile-label">Manage Cameras</span>
             </div>
           </div>

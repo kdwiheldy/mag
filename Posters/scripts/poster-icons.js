@@ -79,16 +79,10 @@
 
   function renderPhosphorIcon(name, el) {
     if (!window.PHOSPHOR_ICONS) return "";
-    const style = el.getAttribute("data-variant") || el.getAttribute("data-icon-style") || "duotone";
-    const bucket = window.PHOSPHOR_ICONS[style] || window.PHOSPHOR_ICONS.duotone;
-    let body = bucket && bucket[name];
+    const bucket = window.PHOSPHOR_ICONS.bold;
+    const body = bucket && bucket[name];
     if (!body) return "";
-    const accent = resolveAccent(el);
     const strokeColor = el.getAttribute("data-color") || "#242529";
-    if (style === "duotone") {
-      // Tint the secondary duotone fill layer with the slide's accent color
-      body = body.replace(/opacity="0\.2"/g, `fill="${accent}" opacity="0.28"`);
-    }
     return `<svg viewBox="0 0 256 256" fill="currentColor" style="width:100%;height:100%;display:block;color:${strokeColor};" aria-hidden="true">${body}</svg>`;
   }
 

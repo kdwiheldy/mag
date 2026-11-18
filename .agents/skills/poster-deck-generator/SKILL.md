@@ -19,9 +19,9 @@ All shared assets, templates, and reference examples live inside the `Posters/` 
 - **Single-Source-of-Truth Stylesheet:** `Posters/styles/poster-system.css`
   - Contains all CSS custom properties (`:root`), flexible multi-column grid classes, card levels, typography rules, custom bullets, `32px` bordered chips, KPI cards, architecture diagram primitives, SVG chart containers, JSON contract blocks, and `10px` bordered media frames.
   - **Rule:** If the user asks to change a global styling rule, update `Posters/styles/poster-system.css` so all slides stay synchronized.
-- **Icon Registry (Phosphor 1,512 Duotone/Fill/Bold Icons + SF Symbols Aliases + Lucide SVGs):** `Posters/scripts/poster-icons.js` & `Posters/scripts/phosphor-icons.js`
+- **Icon Registry (Phosphor 1,512 Bold Icons + SF Symbols Aliases + Lucide SVGs):** `Posters/scripts/poster-icons.js` & `Posters/scripts/phosphor-icons.js`
   - Include `<script src="scripts/poster-icons.js"></script>` before `poster-preview.js` (and optionally `<script src="scripts/phosphor-icons.js"></script>`, though `poster-icons.js` also auto-loads `phosphor-icons.js` on demand).
-  - Supports **1,512 Phosphor Icons** in `duotone`, `fill`, and `bold` via `data-ph="camera"` or `data-icon="ph:camera"` (with `data-variant="duotone|fill|bold"`, automatically tinting duotone fills to `--primary` and strokes to `#242529` or `data-color="#..."`), as well as SF Symbol aliases and Lucide kebab-case names on `[data-icon="..."]`.
+  - Always renders Phosphor **`bold`** variant (`1,512` crisp icons) via `data-ph="camera"` or `data-icon="ph:camera"` (using `data-color="#242529"` or `data-color="#F36E25"`), as well as SF Symbol aliases and Lucide kebab-case names on `[data-icon="..."]`.
 - **Preview Scaler, Subtle Spacing Equalizer & Rule Validator:** `Posters/scripts/poster-preview.js`
   - Scales slides to fit any browser window, distributes small residual vertical pixel differences (`±1px` to `±6px`) on 4K posters, runs `window.validatePosterRules()` on load, and provides **Download PNG**, **Download PDF**, and **Hide/Menu** toolbar controls.
 - **Device-Frame Mockup Renderer & Visual Layout Editor (MANDATORY for App Screenshots):** `Posters/scripts/compose-device.mjs`, `Posters/layout-editor.html`, & `Posters/framer/`
