@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slide 63 Architecture Chart Study</title>
+  <link rel="stylesheet" href="../styles/poster-system.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 48px;
+      background: #F4F4F4;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .study-card {
+      width: 2745px;
+      height: 940px;
+      flex-shrink: 0;
+    }
+
+    .s63-canvas {
+      flex: 1 1 0%;
+      background: #FFFFFF;
+      border: 2px dashed #C8C8C8;
+      border-radius: 36px;
+      padding: 36px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0;
+      min-height: 0;
+    }
+
+    /* Main horizontal flow row */
+    .s63-main-row {
+      display: grid;
+      grid-template-columns: 230px 180px 330px 160px 440px 160px 420px 160px 440px;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    /* Left 3-camera column */
+    .s63-cam-stack {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 36px;
+      height: 360px;
+    }
+
+    .s63-pill-node {
+      background: #FFFFFF;
+      border: 1.5px solid #EAEAEA;
+      border-radius: 20px;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      font-family: var(--font-sans);
+      font-size: 22px;
+      font-weight: 500;
+      color: #242529;
+      white-space: nowrap;
+    }
+
+    /* Merge bracket SVG + RTSP chip */
+    .s63-merge-bus {
+      position: relative;
+      height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .s63-merge-bus svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Horizontal single dashed arrow + chip */
+    .s63-h-arrow {
+      position: relative;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .s63-h-arrow svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .s63-proto-chip {
+      position: relative;
+      z-index: 2;
+      background: #FFFFFF;
+      border: 1.5px solid #C8C8C8;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 500;
+      color: #606363;
+      letter-spacing: 0.04em;
+    }
+
+    /* Zone boxes */
+    .s63-box {
+      background: #FFFFFF;
+      border: 1.5px solid #E2E2E2;
+      border-radius: 28px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .s63-box--glow {
+      border: 2px solid var(--primary);
+      box-shadow: 0 10px 36px rgba(243, 110, 37, 0.22);
+      height: 290px;
+      justify-content: space-between;
+    }
+
+    .s63-box--tall {
+      height: 360px;
+      justify-content: space-between;
+    }
+
+    .s63-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      position: relative;
+    }
+
+    .s63-box-header--split {
+      justify-content: space-between;
+    }
+
+    .s63-box-title {
+      font-family: var(--font-sans);
+      font-size: 24px;
+      font-weight: 600;
+      color: #242529;
+    }
+
+    .s63-box--glow .s63-box-title {
+      color: var(--primary);
+    }
+
+    .s63-opt-pill {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 500;
+      color: #888888;
+      border: 1.5px solid #D8D8D8;
+      border-radius: 999px;
+      padding: 4px 12px;
+      background: #FAFAFA;
+    }
+
+    .s63-box--glow .s63-opt-pill {
+      color: var(--primary);
+      border-color: rgba(243, 110, 37, 0.45);
+      background: rgba(243, 110, 37, 0.05);
+    }
+
+    /* 2x2 / centered icon-above-label tiles */
+    .s63-tile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 20px;
+      flex: 1 1 0%;
+      align-content: center;
+    }
+
+    .s63-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      padding: 10px 8px;
+      border-radius: 16px;
+      background: #FAFAFA;
+      border: 1px solid #F0F0F0;
+    }
+
+    .s63-tile--span2 {
+      grid-column: 1 / -1;
+      width: 56%;
+      justify-self: center;
+    }
+
+    .s63-tile--hero {
+      background: transparent;
+      border: none;
+      flex: 1;
+    }
+
+    .s63-tile-label {
+      font-family: var(--font-sans);
+      font-size: 19px;
+      font-weight: 400;
+      line-height: 1.25;
+      color: #4A4C52;
+    }
+
+    .s63-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .s63-icon--lg {
+      width: 52px;
+      height: 52px;
+    }
+
+    .s63-icon--md {
+      width: 40px;
+      height: 40px;
+    }
+
+    /* Bottom MODBUS branch row aligned directly under Controller Layer (col 5) */
+    .s63-bottom-row {
+      display: grid;
+      grid-template-columns: 230px 180px 330px 160px 440px 160px 420px 160px 440px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .s63-modbus-branch {
+      grid-column: 4 / 7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .s63-v-branch-svg {
+      position: relative;
+      width: 660px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .s63-v-branch-svg svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .s63-hw-row {
+      display: grid;
+      grid-template-columns: repeat(3, 196px);
+      gap: 36px;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <article class="card study-card">
+    <div class="card-header">
+      <span class="card-icon">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="6" width="11" height="11" rx="3" stroke="#242529" stroke-width="3"/>
+          <rect x="21" y="6" width="11" height="11" rx="3" stroke="#242529" stroke-width="3"/>
+          <rect x="12.5" y="21" width="11" height="11" rx="3" stroke="#F36E25" stroke-width="3"/>
+        </svg>
+      </span>
+      <h2 class="card-title">Architecture</h2>
+    </div>
+
+    <div class="s63-canvas">
+      <div class="s63-main-row">
+        <!-- 1. Cameras Stack -->
+        <div class="s63-cam-stack">
+          <div class="s63-pill-node">
+            <span class="s63-icon" data-kubai="camera" data-accent="#242529"></span>
+            <span>Camera</span>
+          </div>
+          <div class="s63-pill-node">
+            <span class="s63-icon" data-kubai="camera" data-accent="#242529"></span>
+            <span>Camera</span>
+          </div>
+          <div class="s63-pill-node">
+            <span class="s63-icon" data-kubai="camera" data-accent="#242529"></span>
+            <span>Camera</span>
+          </div>
+        </div>
+
+        <!-- 2. Merge Bus -> RTSP -> -->
+        <div class="s63-merge-bus">
+          <svg viewBox="0 0 180 360" preserveAspectRatio="none">
+            <!-- 3 camera branches merging at x=40 -->
+            <line x1="0" y1="36" x2="40" y2="36" stroke="#B0B3B8" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
+            <line x1="0" y1="180" x2="174" y2="180" stroke="#B0B3B8" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
+            <line x1="0" y1="324" x2="40" y2="324" stroke="#B0B3B8" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
+            <line x1="40" y1="36" x2="40" y2="324" stroke="#B0B3B8" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
+            <polyline points="168,174 176,180 168,186" fill="none" stroke="#888C94" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <span class="s63-proto-chip" style="margin-left: 34px;">RTSP</span>
+        </div>
+
+        <!-- 3. AI Processor (Glowing Accent) -->
+        <div class="s63-box s63-box--glow">
+          <div class="s63-box-header s63-box-header--split">
+            <span class="s63-box-title">AI Processor</span>
+            <span class="s63-opt-pill">optional</span>
+          </div>
+          <div class="s63-tile s63-tile--hero">
+            <span class="s63-icon s63-icon--lg" data-kubai="focus" data-accent="#F36E25"></span>
+            <span class="s63-tile-label">Object<br/>Detection</span>
+          </div>
+        </div>
+
+        <!-- 4. -> HTTPS -> -->
+        <div class="s63-h-arrow">
+          <svg viewBox="0 0 160 60" preserveAspectRatio="none">
+            <line x1="0" y1="30" x2="154" y2="30" stroke="#B0B3B8" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
+            <polyline points="148,24 156,30 148,36" fill="none" stroke="#888C94" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <span class="s63-proto-chip">HTTPS</span>
+        </div>
+
+        <!-- 5. Controller Layer -->
+        <div class="s63-box s63-box--tall">
+          <div class="s63-box-header">
+            <span class="s63-box-title">Controller Layer</span>
+          </div>
+          <div class="s63-tile-grid">
+            <div class="s63-tile">
+              <span class="s63-icon s63-icon--md" data-kubai="monitor" data-accent="#F36E25"></span>
+              <span class="s63-tile-label">HMI for Control</span>
+            </div>
+            <div class="s63-tile">
+              <span class="s63-icon s63-icon--md" data-kubai="download" data-accent="#242529"></span>
+              <span class="s63-tile-label">Modbus Handler</span>
+            </div>
+            <div class="s63-tile">
+              <span class="s63-icon s63-icon--md" data-kubai="settings" data-accent="#F36E25"></span>
+              <span class="s63-tile-label">Condition Monitoring</span>
+            </div>
+            <div class="s63-tile">
+              <span class="s63-icon s63-icon--md" data-kubai="clock" data-accent="#242529"></span>
+              <span class="s63-tile-label">Execution on Schedule</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. -> HTTPS -> -->
+        <div class="s63-h-arrow">
+          <svg viewBox="0 0 160 60" preserveAspectRatio="none">
+            <line x1="0" y1="30" x2="154" y2="30" stroke="#B0B3B8" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
+            <polyline points="148,24 156,30 148,36" fill="none" stroke="#888C94" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <span class="s63-proto-chip">HTTPS</span>
+        </div>
+
+        <!-- 7. Server (Optional) -->
+        <div class="s63-box s63-box--tall">
+          <div class="s63-box-header s63-box-header--split">
+            <span class="s63-box-title">Server</span>
+            <span class="s63-opt-pill">optional</span>
+          </div>
+          <div class="s63-tile-grid">
+            <div class="s63-tile">
+              <span class="s63-icon s63-icon--md" data-kubai="eye" data-accent="#242529"></span>
+              <span class="s63-tile-label">Online Monitoring</span>
+            </div>
+            <div class="s63-tile">
+              <span class="s63-icon s63-icon--md" data-kubai="database" data-accent="#F36E25"></span>
+              <span class="s63-tile-label">Centralized Storage</span>
+            </div>
+            <div class="s63-tile s63-tile--span2">
+              <span class="s63-icon s63-icon--md" data-kubai="file-text" data-accent="#242529"></span>
+              <span class="s63-tile-label">Report Generator</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. -> HTTPS -> -->
+        <div class="s63-h-arrow">
+          <svg viewBox="0 0 160 60" preserveAspectRatio="none">
+            <line x1="0" y1="30" x2="154" y2="30" stroke="#B0B3B8" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
+            <polyline points="148,24 156,30 148,36" fill="none" stroke="#888C94" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <span class="s63-proto-chip">HTTPS</span>
+        </div>
+
+        <!-- 9. User Interface -->
+        <div class="s63-box s63-box--tall">
+          <div class="s63-box-header">
+            <span class="s63-box-title">User Interface</span>
+          </div>
+          <div class="s63-tile-grid">
+            <div class="s63-tile">
+              <span class="s63-icon s63-icon--md" data-kubai="triangle-alert" data-accent="#F36E25"></span>
+              <span class="s63-tile-label">See Report Details</span>
+            </div>
+            <div class="s63-tile">
+              <span class="s63-icon s63-icon--md" data-kubai="grid" data-accent="#F36E25"></span>
+              <span class="s63-tile-label">Manage Devices</span>
+            </div>
+            <div class="s63-tile">
+              <span class="s63-icon s63-icon--md" data-kubai="users" data-accent="#F36E25"></span>
+              <span class="s63-tile-label">Manage Users</span>
+            </div>
+            <div class="s63-tile">
+              <span class="s63-icon s63-icon--md" data-kubai="camera" data-accent="#242529"></span>
+              <span class="s63-tile-label">Manage Cameras</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom MODBUS Branch directly under Controller Layer -->
+      <div class="s63-bottom-row">
+        <div class="s63-modbus-branch">
+          <div class="s63-v-branch-svg">
+            <svg viewBox="0 0 660 120" preserveAspectRatio="none">
+              <!-- Bidirectional stem up to Controller Layer -->
+              <line x1="330" y1="6" x2="330" y2="82" stroke="#B0B3B8" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
+              <polyline points="324,14 330,6 336,14" fill="none" stroke="#888C94" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+              <!-- Horizontal distribution bar to Relay / Actuator / Sensor -->
+              <line x1="98" y1="82" x2="562" y2="82" stroke="#B0B3B8" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
+              <line x1="98" y1="82" x2="98" y2="120" stroke="#B0B3B8" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
+              <line x1="330" y1="82" x2="330" y2="120" stroke="#B0B3B8" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
+              <line x1="562" y1="82" x2="562" y2="120" stroke="#B0B3B8" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <span class="s63-proto-chip" style="margin-bottom: 34px;">MODBUS</span>
+          </div>
+
+          <div class="s63-hw-row">
+            <div class="s63-pill-node">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F36E25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="6"/><circle cx="16" cy="12" r="2" fill="#242529"/></svg>
+              <span>Relay</span>
+            </div>
+            <div class="s63-pill-node">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F36E25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M12 2l3 3M12 2l-3 3M12 22l3-3M12 22l-3-3M2 12l3 3M2 12l3-3M22 12l-3 3M22 12l-3-3"/></svg>
+              <span>Actuator</span>
+            </div>
+            <div class="s63-pill-node">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F36E25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="4" fill="#242529"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+              <span>Sensor</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+  <script src="../scripts/kubai-icons.js"></script>
+  <script src="../scripts/poster-icons.js"></script>
+</body>
+</html>
+

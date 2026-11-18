@@ -64,6 +64,49 @@
   "questionmark.circle": "circle-help"
 };
 
+  const scriptBase = (document.currentScript && document.currentScript.src)
+    ? document.currentScript.src.replace(/[^/]+$/, "")
+    : "scripts/";
+  let kubaiLoading = false;
+
+  function resolveAccent(el) {
+    const explicit = el.getAttribute("data-accent") || el.getAttribute("data-color");
+    if (explicit && /^#[0-9a-f]{6}$/i.test(explicit.trim())) return explicit.trim();
+    const scope = el.closest(".poster-canvas") || document.documentElement;
+    const raw = getComputedStyle(scope).getPropertyValue("--primary").trim();
+    return /^#[0-9a-f]{6}$/i.test(raw) ? raw : "#F36E25";
+  }
+
+  function renderKubaiIcon(name, el) {
+    if (!window.KubaiIcons || !window.KubaiIcons.has(name)) return "";
+    const accent = resolveAccent(el);
+    const variant = el.getAttribute("data-variant") || "color";
+    const sizeAttr = el.getAttribute("data-size");
+    const size = sizeAttr ? Number(sizeAttr) : Math.max(el.clientWidth || 0, 36);
+    const padAttr = el.getAttribute("data-pad");
+    const pad = padAttr !== null ? Number(padAttr) : 2;
+    let svg = window.KubaiIcons.render(name, { accent, variant, size, pad });
+    if (svg) {
+      svg = svg.replace("<svg ", '<svg style="width:100%;height:100%;display:block;" aria-hidden="true" ');
+    }
+    return svg || "";
+  }
+
+  function ensureKubaiLoaded(cb) {
+    if (window.KubaiIcons) return true;
+    if (!kubaiLoading) {
+      kubaiLoading = true;
+      const s = document.createElement("script");
+      s.src = scriptBase + "kubai-icons.js";
+      s.onload = () => {
+        kubaiLoading = false;
+        cb();
+      };
+      document.head.appendChild(s);
+    }
+    return false;
+  }
+
   function renderIcon(name, strokeWidth) {
     const resolved = ALIASES[name] || name;
     const body = ICONS[resolved];
@@ -73,18 +116,47 @@
   }
 
   function hydrateIcons() {
+    let needsKubai = false;
+
+    document.querySelectorAll("[data-kubai]").forEach((el) => {
+      if (el.querySelector("svg")) return;
+      const name = el.getAttribute("data-kubai");
+      if (!window.KubaiIcons) { needsKubai = true; return; }
+      const svg = renderKubaiIcon(name, el);
+      if (svg) el.innerHTML = svg;
+    });
+
     document.querySelectorAll("[data-icon]").forEach((el) => {
       if (el.querySelector("svg")) return;
-      const name = el.getAttribute("data-icon");
+      const raw = el.getAttribute("data-icon") || "";
+      const forceKubai = raw.startsWith("kubai:") || el.getAttribute("data-icon-style") === "kubai";
+      const kubaiName = raw.startsWith("kubai:") ? raw.slice(6) : raw;
+
+      if (forceKubai) {
+        if (!window.KubaiIcons) { needsKubai = true; return; }
+        const svg = renderKubaiIcon(kubaiName, el);
+        if (svg) el.innerHTML = svg;
+        return;
+      }
+
       const sw = el.getAttribute("data-stroke-width");
-      const svg = renderIcon(name, sw);
+      const svg = renderIcon(raw, sw);
       if (svg) {
         el.innerHTML = svg;
+        return;
       }
+
+      if (!window.KubaiIcons) { needsKubai = true; return; }
+      const fallbackKubai = renderKubaiIcon(kubaiName, el);
+      if (fallbackKubai) el.innerHTML = fallbackKubai;
     });
+
+    if (needsKubai) {
+      ensureKubaiLoaded(hydrateIcons);
+    }
   }
 
-  window.POSTER_ICONS = { ICONS, ALIASES, renderIcon, hydrateIcons };
+  window.POSTER_ICONS = { ICONS, ALIASES, renderIcon, renderKubaiIcon, hydrateIcons };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", hydrateIcons);
