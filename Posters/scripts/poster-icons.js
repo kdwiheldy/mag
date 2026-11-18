@@ -67,7 +67,7 @@
   const scriptBase = (document.currentScript && document.currentScript.src)
     ? document.currentScript.src.replace(/[^/]+$/, "")
     : "scripts/";
-  let kubaiLoading = false;
+  let phosphorLoading = false;
 
   function resolveAccent(el) {
     const explicit = el.getAttribute("data-accent") || el.getAttribute("data-color");
@@ -77,29 +77,29 @@
     return /^#[0-9a-f]{6}$/i.test(raw) ? raw : "#F36E25";
   }
 
-  function renderKubaiIcon(name, el) {
-    if (!window.KubaiIcons || !window.KubaiIcons.has(name)) return "";
+  function renderPhosphorIcon(name, el) {
+    if (!window.PHOSPHOR_ICONS) return "";
+    const style = el.getAttribute("data-variant") || el.getAttribute("data-icon-style") || "duotone";
+    const bucket = window.PHOSPHOR_ICONS[style] || window.PHOSPHOR_ICONS.duotone;
+    let body = bucket && bucket[name];
+    if (!body) return "";
     const accent = resolveAccent(el);
-    const variant = el.getAttribute("data-variant") || "color";
-    const sizeAttr = el.getAttribute("data-size");
-    const size = sizeAttr ? Number(sizeAttr) : Math.max(el.clientWidth || 0, 36);
-    const padAttr = el.getAttribute("data-pad");
-    const pad = padAttr !== null ? Number(padAttr) : 2;
-    let svg = window.KubaiIcons.render(name, { accent, variant, size, pad });
-    if (svg) {
-      svg = svg.replace("<svg ", '<svg style="width:100%;height:100%;display:block;" aria-hidden="true" ');
+    const strokeColor = el.getAttribute("data-color") || "#242529";
+    if (style === "duotone") {
+      // Tint the secondary duotone fill layer with the slide's accent color
+      body = body.replace(/opacity="0\.2"/g, `fill="${accent}" opacity="0.28"`);
     }
-    return svg || "";
+    return `<svg viewBox="0 0 256 256" fill="currentColor" style="width:100%;height:100%;display:block;color:${strokeColor};" aria-hidden="true">${body}</svg>`;
   }
 
-  function ensureKubaiLoaded(cb) {
-    if (window.KubaiIcons) return true;
-    if (!kubaiLoading) {
-      kubaiLoading = true;
+  function ensurePhosphorLoaded(cb) {
+    if (window.PHOSPHOR_ICONS) return true;
+    if (!phosphorLoading) {
+      phosphorLoading = true;
       const s = document.createElement("script");
-      s.src = scriptBase + "kubai-icons.js";
+      s.src = scriptBase + "phosphor-icons.js";
       s.onload = () => {
-        kubaiLoading = false;
+        phosphorLoading = false;
         cb();
       };
       document.head.appendChild(s);
@@ -116,25 +116,26 @@
   }
 
   function hydrateIcons() {
-    let needsKubai = false;
+    let needsPhosphor = false;
 
-    document.querySelectorAll("[data-kubai]").forEach((el) => {
+    document.querySelectorAll("[data-ph]").forEach((el) => {
       if (el.querySelector("svg")) return;
-      const name = el.getAttribute("data-kubai");
-      if (!window.KubaiIcons) { needsKubai = true; return; }
-      const svg = renderKubaiIcon(name, el);
+      const name = el.getAttribute("data-ph");
+      if (!window.PHOSPHOR_ICONS) { needsPhosphor = true; return; }
+      const svg = renderPhosphorIcon(name, el);
       if (svg) el.innerHTML = svg;
     });
 
     document.querySelectorAll("[data-icon]").forEach((el) => {
       if (el.querySelector("svg")) return;
       const raw = el.getAttribute("data-icon") || "";
-      const forceKubai = raw.startsWith("kubai:") || el.getAttribute("data-icon-style") === "kubai";
-      const kubaiName = raw.startsWith("kubai:") ? raw.slice(6) : raw;
+      const styleAttr = el.getAttribute("data-icon-style");
+      const forcePh = raw.startsWith("ph:") || ["duotone", "fill", "bold"].includes(styleAttr);
+      const phName = raw.startsWith("ph:") ? raw.slice(3) : raw;
 
-      if (forceKubai) {
-        if (!window.KubaiIcons) { needsKubai = true; return; }
-        const svg = renderKubaiIcon(kubaiName, el);
+      if (forcePh) {
+        if (!window.PHOSPHOR_ICONS) { needsPhosphor = true; return; }
+        const svg = renderPhosphorIcon(phName, el);
         if (svg) el.innerHTML = svg;
         return;
       }
@@ -146,17 +147,17 @@
         return;
       }
 
-      if (!window.KubaiIcons) { needsKubai = true; return; }
-      const fallbackKubai = renderKubaiIcon(kubaiName, el);
-      if (fallbackKubai) el.innerHTML = fallbackKubai;
+      if (!window.PHOSPHOR_ICONS) { needsPhosphor = true; return; }
+      const fallbackPh = renderPhosphorIcon(phName, el);
+      if (fallbackPh) el.innerHTML = fallbackPh;
     });
 
-    if (needsKubai) {
-      ensureKubaiLoaded(hydrateIcons);
+    if (needsPhosphor) {
+      ensurePhosphorLoaded(hydrateIcons);
     }
   }
 
-  window.POSTER_ICONS = { ICONS, ALIASES, renderIcon, renderKubaiIcon, hydrateIcons };
+  window.POSTER_ICONS = { ICONS, ALIASES, renderIcon, renderPhosphorIcon, hydrateIcons };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", hydrateIcons);
