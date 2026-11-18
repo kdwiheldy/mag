@@ -24,9 +24,9 @@ All shared assets, templates, and reference examples live inside the `Posters/` 
   - Always renders Phosphor **`bold`** variant (`1,512` crisp icons) via `data-ph="camera"` or `data-icon="ph:camera"` (using `data-color="#242529"` or `data-color="#F36E25"`), as well as SF Symbol aliases and Lucide kebab-case names on `[data-icon="..."]`.
 - **Preview Scaler, Subtle Spacing Equalizer & Rule Validator:** `Posters/scripts/poster-preview.js`
   - Scales slides to fit any browser window, distributes small residual vertical pixel differences (`±1px` to `±6px`) on 4K posters, runs `window.validatePosterRules()` on load, and provides **Download PNG**, **Download PDF**, and **Hide/Menu** toolbar controls.
-- **Optional Companion Skills (Use ONLY if Content Needs Them):**
-  - **Architecture & Pipeline Diagrams:** `.agents/skills/poster-architecture-diagrams/SKILL.md` — Optional. Only invoke if the slide genuinely needs a system architecture or data-flow diagram (`Posters/examples/arch-slide63-study.html`).
-  - **Device Mockups & Framed App Screenshots:** `.agents/skills/poster-device-mockups/SKILL.md` — Optional. Only invoke if the slide showcases app UI/screenshots (`Posters/scripts/compose-device.mjs`, `Posters/layout-editor.html`, `Posters/framer/`). When showcasing an app screenshot, always use this tool rather than hand-coding fake CSS bezels.
+- **Peer Skills (Managed by `.agents/skills/marketing-studio/SKILL.md` — Use ONLY if Needed):**
+  - **Architecture & Pipeline Diagrams:** `.agents/skills/architecture-diagrams/SKILL.md` — Peer skill (`ArchitectureDiagrams/`). Only invoke if the slide genuinely needs a system architecture or data-flow diagram (`ArchitectureDiagrams/slide63-study.html`).
+  - **Device Mockups & Framed App Screenshots:** `.agents/skills/device-mockups/SKILL.md` — Peer skill (`DeviceMockups/`). Only invoke if the slide showcases app UI/screenshots (`DeviceMockups/compose-device.mjs`, `DeviceMockups/layout-editor.html`, `DeviceMockups/framer/`). When showcasing an app screenshot, always use this tool rather than hand-coding fake CSS bezels.
 - **Unified Preview Server & Batch PNG Exporter:** `Posters/scripts/serve.mjs` & `Posters/scripts/export-png.mjs`
   - Start unified preview server (enables 1-click **Download PNG** in browser): `node Posters/scripts/serve.mjs`
   - Or batch export slides directly from CLI: `node Posters/scripts/export-png.mjs Posters/<file>.html`

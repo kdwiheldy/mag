@@ -2,7 +2,7 @@
 
 Whenever creating, updating, or styling presentation slides, posters, or marketing decks in this workspace:
 
-1. **Always read and follow `.agents/skills/poster-deck-generator/SKILL.md` first.**
+1. **Always start with `.agents/skills/marketing-studio/SKILL.md`** to route to the appropriate peer skill(s): `poster-deck-generator` (`Posters/`), `device-mockups` (`DeviceMockups/`), and/or `architecture-diagrams` (`ArchitectureDiagrams/`).
 2. **Use `Posters/styles/poster-system.css` as the single source of truth** for all design tokens, grid math, card hierarchies, typography, and component styles. If the user asks to change a design rule, update `Posters/styles/poster-system.css` and verify that all examples in `Posters/examples/` and `Posters/template-starter.html` remain compliant.
 3. **Enforce the 4K Master Grid (`3840px × 2160px`):**
    - Outer margin: `48px` (`3744px × 2064px` usable area).

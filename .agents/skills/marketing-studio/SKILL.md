@@ -1,0 +1,33 @@
+---
+name: marketing-studio
+description: >-
+  Main router skill for visual content in this workspace. Decides which peer
+  skills to invoke—poster-deck-generator (Posters/), device-mockups
+  (DeviceMockups/), and/or architecture-diagrams (ArchitectureDiagrams/)—based
+  on what the user wants to create.
+---
+
+# Marketing Visual Studio (Main Router Skill)
+
+Use this skill as the **entry point** whenever the user asks to create visual assets in this workspace. Inspect what the deliverable actually needs and **compose ONLY the relevant peer skill(s)**:
+
+| Peer Skill | Folder | When to Load |
+|---|---|---|
+| `poster-deck-generator` | `Posters/` | Creating 4K `16:9` posters, engineering/ML summary decks, or `4:5` / `1:1` social media carousels. |
+| `device-mockups` | `DeviceMockups/` | Creating standalone hardware-framed app mockups **or** inserting app screenshots into a poster/carousel. |
+| `architecture-diagrams` | `ArchitectureDiagrams/` | Creating standalone system architecture diagrams **or** embedding an architecture/pipeline diagram inside a poster/carousel. |
+
+## Routing Examples
+
+- **"Make me an iPhone mockup of this app"** → Load **only** `.agents/skills/device-mockups/SKILL.md`.
+- **"Draw a system architecture diagram"** → Load **only** `.agents/skills/architecture-diagrams/SKILL.md`.
+- **"Create a 4K poster or Instagram post (text + metrics only)"** → Load **only** `.agents/skills/poster-deck-generator/SKILL.md`.
+- **"Create an Instagram carousel with app screenshots and an architecture diagram"** → Load **all three**: `poster-deck-generator`, `device-mockups`, and `architecture-diagrams`.
+
+## Unified Preview Server
+
+Start the single workspace server from the repo root to preview any folder (`Posters/`, `DeviceMockups/`, `ArchitectureDiagrams/`) and enable browser PNG export:
+
+```bash
+node Posters/scripts/serve.mjs
+```

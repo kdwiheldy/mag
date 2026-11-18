@@ -14,10 +14,10 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const rootDir = path.resolve(__dirname, '..');
-const framerPkg = path.join(rootDir, 'framer/package.json');
-const layoutsJsonPath = path.join(rootDir, 'framer/layouts.json');
-const devicesJsonPath = path.join(rootDir, 'framer/devices.json');
+const rootDir = path.resolve(__dirname, '../..');
+const framerPkg = path.join(rootDir, 'DeviceMockups/framer/package.json');
+const layoutsJsonPath = path.join(rootDir, 'DeviceMockups/framer/layouts.json');
+const devicesJsonPath = path.join(rootDir, 'DeviceMockups/framer/devices.json');
 const port = Number(process.argv[2] || 4173);
 
 const MIME = {
@@ -222,8 +222,8 @@ http
 
     const safePath = path.normalize(reqPath).replace(/^(\.\.[/\\])+/, '');
     let filePath = reqPath.startsWith('/bezels/')
-      ? path.join(rootDir, 'framer/dist', safePath)
-      : path.join(rootDir, safePath === '/' ? 'template-social-portrait.html' : safePath);
+      ? path.join(rootDir, 'DeviceMockups/framer/dist', safePath)
+      : path.join(rootDir, safePath === '/' ? 'Posters/template-social-portrait.html' : safePath);
     if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
       filePath = path.join(filePath, 'index.html');
     }
@@ -237,9 +237,10 @@ http
     fs.createReadStream(filePath).pipe(res);
   })
   .listen(port, '127.0.0.1', () => {
-    console.log(`Unified Poster & Framer server running at http://127.0.0.1:${port}/`);
-    console.log(`  - Layout Editor: http://127.0.0.1:${port}/layout-editor.html`);
-    console.log(`  - Portrait:      http://127.0.0.1:${port}/template-social-portrait.html`);
-    console.log(`  - Square:        http://127.0.0.1:${port}/template-social-square.html`);
-    console.log(`  - Starter:       http://127.0.0.1:${port}/template-starter.html`);
+    console.log(`Unified Marketing Studio server running at http://127.0.0.1:${port}/`);
+    console.log(`  - Layout Editor:        http://127.0.0.1:${port}/DeviceMockups/layout-editor.html`);
+    console.log(`  - Architecture Study:   http://127.0.0.1:${port}/ArchitectureDiagrams/slide63-study.html`);
+    console.log(`  - Portrait Template:    http://127.0.0.1:${port}/Posters/template-social-portrait.html`);
+    console.log(`  - Square Template:      http://127.0.0.1:${port}/Posters/template-social-square.html`);
+    console.log(`  - 4K Starter Template:  http://127.0.0.1:${port}/Posters/template-starter.html`);
   });

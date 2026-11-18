@@ -14,7 +14,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '../..');
-const require = createRequire(path.join(repoRoot, 'Posters/framer/package.json'));
+const require = createRequire(path.join(repoRoot, 'DeviceMockups/framer/package.json'));
 const { chromium } = require('playwright');
 
 const inputArg = process.argv[2];
