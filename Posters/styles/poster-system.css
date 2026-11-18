@@ -1251,6 +1251,183 @@ body {
   user-select: none;
 }
 
+/* Slide 63 Architecture Diagram Primitives */
+.arch-pill-node {
+  background: var(--bg-canvas);
+  border: 1.5px solid #EAEAEA;
+  border-radius: 20px;
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  font-family: var(--font-sans);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.arch-proto-chip {
+  position: relative;
+  z-index: 2;
+  background: var(--bg-canvas);
+  border: 1.5px solid #C8C8C8;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+}
+
+.arch-h-arrow {
+  position: relative;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arch-h-arrow svg,
+.arch-merge-bus svg,
+.arch-v-branch svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.arch-merge-bus {
+  position: relative;
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arch-v-branch {
+  position: relative;
+  width: 100%;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arch-box {
+  background: #F7F7F7;
+  border: 1.5px solid #E6E6E6;
+  border-radius: 28px;
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.arch-box--glow {
+  background: #F7F7F7;
+  border: 2px solid var(--primary);
+  box-shadow: 0 10px 36px rgba(243, 110, 37, 0.22);
+  justify-content: space-between;
+}
+
+.arch-box--tall {
+  height: 360px;
+  justify-content: space-between;
+}
+
+.arch-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.arch-box-header--split {
+  justify-content: space-between;
+}
+
+.arch-box-title {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.arch-box--glow .arch-box-title {
+  color: var(--primary);
+}
+
+.arch-opt-pill {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 500;
+  color: #4A4C52;
+  border-radius: 999px;
+  padding: 5px 14px;
+  background: #EAEAEA;
+}
+
+.arch-tile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 16px;
+  flex: 1 1 0%;
+  align-content: stretch;
+}
+
+.arch-tile {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 12px 10px;
+  border-radius: 18px;
+  background: var(--bg-canvas);
+  border: 1px solid #ECECEC;
+}
+
+.arch-tile--span2 {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.arch-tile-label {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #4A4C52;
+}
+
+.arch-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.arch-icon--md {
+  width: 40px;
+  height: 40px;
+}
+
+.arch-icon--lg {
+  width: 52px;
+  height: 52px;
+}
+
 /* --------------------------------------------------------------------------
    12. DATA VISUALIZATION & SVG CHARTS (Slide 60 pattern)
    -------------------------------------------------------------------------- */

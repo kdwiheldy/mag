@@ -24,14 +24,9 @@ All shared assets, templates, and reference examples live inside the `Posters/` 
   - Always renders Phosphor **`bold`** variant (`1,512` crisp icons) via `data-ph="camera"` or `data-icon="ph:camera"` (using `data-color="#242529"` or `data-color="#F36E25"`), as well as SF Symbol aliases and Lucide kebab-case names on `[data-icon="..."]`.
 - **Preview Scaler, Subtle Spacing Equalizer & Rule Validator:** `Posters/scripts/poster-preview.js`
   - Scales slides to fit any browser window, distributes small residual vertical pixel differences (`±1px` to `±6px`) on 4K posters, runs `window.validatePosterRules()` on load, and provides **Download PNG**, **Download PDF**, and **Hide/Menu** toolbar controls.
-- **Device-Frame Mockup Renderer & Visual Layout Editor (MANDATORY for App Screenshots):** `Posters/scripts/compose-device.mjs`, `Posters/layout-editor.html`, & `Posters/framer/`
-  - **MANDATORY RULE:** Whenever inserting an app screenshot or UI screen into any poster or carousel slide, you **MUST** render it through `Posters/scripts/compose-device.mjs` (or the `portfolio-framer` MCP `compose` tool) using a layout from `Posters/framer/layouts.json` and the official Apple bezels in `Posters/framer/devices.json`. **Never** place raw unframed app screenshots or hand-code fake CSS/SVG phone, tablet, or laptop bezels.
-  - Renders crisp hardware-framed multi-device mockups (`dual-iphone`, `iphone-masonry`, `mix-masonry-1`, `hero-ipad-landscape`, `hero-landscape`, or custom layouts in `Posters/framer/layouts.json`) with official Apple Product Bezels (`iPhone 18/17/16`, `iPad Pro M5 / Air M4 / mini`, `MacBook Pro/Air M5`, `iMac M4`, `Studio Display`, `Apple Watch Ultra 4 / S11`, `Apple TV 4K`).
-  - Open the visual **Layout Editor** at `http://127.0.0.1:4173/layout-editor.html` (via `node Posters/scripts/serve.mjs`) to add, drag, resize, zoom, copy/paste, or delete layouts with live **Screen Size** vs. **Overall Size** readouts, Option-hover distance guides, and locked bezel states.
-  - First-time runtime install (if `Posters/framer/node_modules` is missing): `cd Posters/framer && npm install --omit=dev`
-  - List available layouts: `node Posters/scripts/compose-device.mjs --list`
-  - Render a spec to PNG: `node Posters/scripts/compose-device.mjs --spec spec.json --out Posters/assets/framed.png`
-  - *(Also works directly as an MCP server at `Posters/framer/mcp.mjs` with `FRAMER_DIST=Posters/framer/dist`.)*
+- **Optional Companion Skills (Use ONLY if Content Needs Them):**
+  - **Architecture & Pipeline Diagrams:** `.agents/skills/poster-architecture-diagrams/SKILL.md` — Optional. Only invoke if the slide genuinely needs a system architecture or data-flow diagram (`Posters/examples/arch-slide63-study.html`).
+  - **Device Mockups & Framed App Screenshots:** `.agents/skills/poster-device-mockups/SKILL.md` — Optional. Only invoke if the slide showcases app UI/screenshots (`Posters/scripts/compose-device.mjs`, `Posters/layout-editor.html`, `Posters/framer/`). When showcasing an app screenshot, always use this tool rather than hand-coding fake CSS bezels.
 - **Unified Preview Server & Batch PNG Exporter:** `Posters/scripts/serve.mjs` & `Posters/scripts/export-png.mjs`
   - Start unified preview server (enables 1-click **Download PNG** in browser): `node Posters/scripts/serve.mjs`
   - Or batch export slides directly from CLI: `node Posters/scripts/export-png.mjs Posters/<file>.html`
