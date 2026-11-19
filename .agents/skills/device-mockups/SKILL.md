@@ -35,5 +35,22 @@ Whenever inserting an app screenshot or UI mockup (standalone or inside a poster
   ```bash
   node DeviceMockups/compose-device.mjs --spec spec.json --out Posters/assets/framed.png
   ```
+- **Example `spec.json` (with Custom Background Image, Solid Color, or White):**
+  ```json
+  {
+    "layoutId": "dual-iphone",
+    "canvas": { "width": 1400, "height": 1400 },
+    "background": {
+      "type": "image",
+      "image": "Posters/assets/backdrop.jpg"
+    },
+    "slots": [
+      { "screenshot": "Posters/assets/screen-1.png" },
+      { "screenshot": "Posters/assets/screen-2.png" }
+    ],
+    "exportScale": 2
+  }
+  ```
+  *(Set `"background": { "type": "color", "color": "#F3EFEA" }` for a solid fill or `{ "type": "white" }` for pure white.)*
 - **MCP Server Mode:** `DeviceMockups/framer/mcp.mjs` with `FRAMER_DIST=DeviceMockups/framer/dist` (`list_layouts`, `compose`).
 - **Supported Official Apple Bezels (`DeviceMockups/framer/devices.json`):** `iPhone 18/17/16`, `iPad Pro M5 / Air M4 / mini`, `MacBook Pro/Air M5`, `iMac M4`, `Studio Display`, `Apple Watch Ultra 4 / S11`, `Apple TV 4K` (plus `browser` and `app-icon`).
