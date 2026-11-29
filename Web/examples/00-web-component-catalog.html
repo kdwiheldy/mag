@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Component Catalog &amp; Usage Rules — Portfolio Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-card: #F7F7F7;
+      --text-primary: #242529;
+      --text-secondary: #606363;
+      --primary: #F36E25;
+      --primary-tint: rgba(243, 110, 37, 0.10);
+      --border-subtle: #E8E8E8;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 36px 28px 64px; }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1.5px solid var(--border-subtle);
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-mark {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--primary); color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .header-title { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    .header-sub { font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); }
+
+    .ph-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; flex-shrink: 0; }
+    .ph-icon--md { width: 28px; height: 28px; }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .spec-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 28px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .spec-card--full { grid-column: 1 / -1; }
+
+    .spec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .spec-title { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .spec-class {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: #FFFFFF;
+      border: 1px solid #DCDCDC;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .spec-preview {
+      background: #FFFFFF;
+      border: 1px solid #ECECEC;
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .rule-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .rule-list li { display: flex; align-items: flex-start; gap: 8px; }
+    .rule-list strong { color: var(--text-primary); }
+    .rule-list code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--primary);
+      background: var(--primary-tint);
+      padding: 1px 6px;
+      border-radius: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .dot {
+      width: 10px; height: 10px; border-radius: 3px; background: #242529;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 5px;
+    }
+    .dot::after { content: ''; width: 4px; height: 4px; border-radius: 1px; background: var(--primary); }
+
+    /* Live Component Samples */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-sans); font-size: 14px; font-weight: 600;
+      padding: 10px 18px; border-radius: 14px; text-decoration: none;
+      border: 1.5px solid var(--border-subtle); background: #FFFFFF; color: var(--text-primary);
+    }
+    .btn--primary { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+      padding: 5px 12px; border-radius: 999px;
+      border: 1.5px solid var(--primary); background: var(--primary-tint); color: var(--primary);
+    }
+    .pill--neutral { border-color: #D4D4D4; background: #FFFFFF; color: var(--text-secondary); }
+
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .stat-mini { background: var(--bg-card); border: 1.5px solid var(--border-subtle); border-radius: 16px; padding: 14px; }
+    .stat-mini-val { font-size: 24px; font-weight: 700; color: var(--primary); letter-spacing: -0.02em; }
+    .stat-mini-lbl { font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); }
+
+    .stage-demo {
+      border: 2px solid var(--primary);
+      box-shadow: 0 12px 32px rgba(243, 110, 37, 0.14);
+      border-radius: 22px;
+      padding: 18px;
+      background: var(--bg-card);
+    }
+    .stage-dashed {
+      background: #FFFFFF;
+      border: 1.5px dashed #CFCFCF;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .accent-card-demo {
+      background: var(--primary);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .accent-card-inner {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .cli-bar {
+      background: #242529; color: #FFFFFF; border-radius: 16px;
+      padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .cli-bar code { font-family: var(--font-mono); font-size: 12px; color: #FBC966; overflow-wrap: anywhere; }
+
+    @media (max-width: 960px) {
+      .catalog-grid, .stat-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-mark">
+          <span class="ph-icon ph-icon--md" data-ph="browsers" data-color="#FFFFFF"></span>
+        </span>
+        <div>
+          <h1 class="header-title">Web Component Catalog &amp; Usage Rules</h1>
+          <p class="header-sub">landing-page-generator • Reference Spec for Agents (Web/examples/studio-landing.html)</p>
+        </div>
+      </div>
+      <a class="btn btn--primary" href="studio-landing.html">
+        <span class="ph-icon" data-ph="arrow-up-right" data-color="#FFFFFF"></span>
+        <span>View Live Example</span>
+      </a>
+    </header>
+
+    <div class="catalog-grid">
+      <!-- 1. Buttons & Pills -->
+      <section class="spec-card">
+        <div class="spec-head">
+          <h2 class="spec-title">
+            <span class="ph-icon" data-ph="cursor-click" data-color="#F36E25"></span>
+            <span>1. Buttons &amp; Mono Pills</span>
+          </h2>
+          <span class="spec-class">.btn / .pill</span>
+        </div>
+        <div class="spec-preview" style="flex-direction: row; flex-wrap: wrap; align-items: center;">
+          <span class="btn btn--primary">Primary Action</span>
+          <span class="btn">Secondary Action</span>
+          <span class="pill">Eyebrow Pill</span>
+          <span class="pill pill--neutral">Neutral Meta</span>
+        </div>
+        <ul class="rule-list">
+          <li><span class="dot"></span><span><strong>One Primary CTA per Group:</strong> Pair <code>.btn--primary</code> (<code>#F36E25</code>) with at most one secondary <code>.btn</code>.</span></li>
+          <li><span class="dot"></span><span><strong>Single-Line Pills:</strong> Keep <code>.pill</code> labels to 2–4 words in <code>Geist Mono</code> so they never wrap.</span></li>
+        </ul>
+      </section>
+
+      <!-- 2. KPI Mini Cards -->
+      <section class="spec-card">
+        <div class="spec-head">
+          <h2 class="spec-title">
+            <span class="ph-icon" data-ph="chart-bar" data-color="#F36E25"></span>
+            <span>2. Hero Stat Tiles</span>
+          </h2>
+          <span class="spec-class">.hero-stats / .stat-mini</span>
+        </div>
+        <div class="spec-preview">
+          <div class="stat-row">
+            <div class="stat-mini">
+              <div class="stat-mini-val">23</div>
+              <div class="stat-mini-lbl">Apple Bezels</div>
+            </div>
+            <div class="stat-mini">
+              <div class="stat-mini-val">1,512</div>
+              <div class="stat-mini-lbl">Bold Icons</div>
+            </div>
+            <div class="stat-mini">
+              <div class="stat-mini-val">4</div>
+              <div class="stat-mini-lbl">Peer Skills</div>
+            </div>
+          </div>
+        </div>
+        <ul class="rule-list">
+          <li><span class="dot"></span><span><strong>Display Font for Values:</strong> <code>.stat-mini-val</code> uses <code>--font-display</code> (<code>Inter</code>), never <code>Geist Mono</code>.</span></li>
+          <li><span class="dot"></span><span><strong>Distinct Surface:</strong> Inside a <code>#F7F7F7</code> hero card, stat tiles sit on crisp <code>#FFFFFF</code>.</span></li>
+        </ul>
+      </section>
+
+      <!-- 3. Glowing Device Stage -->
+      <section class="spec-card">
+        <div class="spec-head">
+          <h2 class="spec-title">
+            <span class="ph-icon" data-ph="devices" data-color="#F36E25"></span>
+            <span>3. Glowing Device Stage</span>
+          </h2>
+          <span class="spec-class">.hero-stage / .stage-canvas</span>
+        </div>
+        <div class="spec-preview">
+          <div class="stage-demo">
+            <div class="stage-dashed">
+              <img src="../../DeviceMockups/framer/dist/bezels/macbook-pro-m5-14.png" alt="MacBook Pro Bezel" style="height: 110px; width: auto;" />
+              <img src="../../DeviceMockups/framer/dist/bezels/iphone-17-pro.png" alt="iPhone 17 Pro Bezel" style="height: 110px; width: auto;" />
+            </div>
+          </div>
+        </div>
+        <ul class="rule-list">
+          <li><span class="dot"></span><span><strong>Official Bezels Only:</strong> Use <code>DeviceMockups/compose-device.mjs</code> or PNGs from <code>DeviceMockups/framer/dist/bezels/</code>—never fake CSS bezels.</span></li>
+          <li><span class="dot"></span><span><strong>Optional:</strong> Only add <code>.hero-stage</code> when the product actually has an app/hardware UI to showcase.</span></li>
+        </ul>
+      </section>
+
+      <!-- 4. Accent & Neutral Module Cards -->
+      <section class="spec-card">
+        <div class="spec-head">
+          <h2 class="spec-title">
+            <span class="ph-icon" data-ph="cards" data-color="#F36E25"></span>
+            <span>4. Colored &amp; Neutral Cards</span>
+          </h2>
+          <span class="spec-class">.module-card--accent / .module-body</span>
+        </div>
+        <div class="spec-preview">
+          <div class="accent-card-demo">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <strong style="font-size: 16px;">Accent Card Header</strong>
+              <span class="pill pill--neutral">Posters/</span>
+            </div>
+            <div class="accent-card-inner">
+              All body prose and bullets sit inside an inner <code>#FFFFFF</code> container—never directly on <code>#F36E25</code>.
+            </div>
+          </div>
+        </div>
+        <ul class="rule-list">
+          <li><span class="dot"></span><span><strong>Never Raw Text on Orange:</strong> Wrap body content in <code>#FFFFFF</code> <code>.module-body</code> with <code>1px solid #ECECEC</code>.</span></li>
+          <li><span class="dot"></span><span><strong>Single-Line Headers:</strong> Keep card titles concise enough to fit on 1 line.</span></li>
+        </ul>
+      </section>
+
+      <!-- 5. Architecture & CLI Footer -->
+      <section class="spec-card spec-card--full">
+        <div class="spec-head">
+          <h2 class="spec-title">
+            <span class="ph-icon" data-ph="terminal-window" data-color="#F36E25"></span>
+            <span>5. Embedded Architecture Diagram, Link Tiles &amp; CLI Bar</span>
+          </h2>
+          <span class="spec-class">.arch-card / .links-grid / .cli-bar</span>
+        </div>
+        <div class="spec-preview">
+          <div class="cli-bar">
+            <span style="font-size: 13px; font-weight: 600;">Start Unified Server</span>
+            <code>node Posters/scripts/serve.mjs</code>
+          </div>
+        </div>
+        <ul class="rule-list">
+          <li><span class="dot"></span><span><strong>Optional Architecture Section:</strong> If the landing page explains a pipeline or system flow, follow <code>.agents/skills/architecture-diagrams/SKILL.md</code> (<code>#FFFFFF</code> tiles over <code>#F7F7F7</code> zone cards, dashed connectors, filled triangle arrowheads, Phosphor <code>bold</code> icons).</span></li>
+          <li><span class="dot"></span><span><strong>Mobile Safety:</strong> Always apply <code>min-width: 0</code> on grid cards and <code>overflow-wrap: anywhere</code> on file paths / CLI commands so <code>390×844</code> mobile viewports have zero horizontal overflow.</span></li>
+          <li><span class="dot"></span><span><strong>Hero Headline Orphan Rule:</strong> Multi-line hero titles must place at least <strong>3 words</strong> on the final line.</span></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <script src="../../Posters/scripts/phosphor-icons.js"></script>
+  <script src="../../Posters/scripts/poster-icons.js"></script>
+</body>
+</html>

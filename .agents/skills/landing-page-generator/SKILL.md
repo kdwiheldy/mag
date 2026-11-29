@@ -10,7 +10,8 @@ description: >-
 
 Use this skill whenever the user asks to create a **website, product landing page, or web showcase** matching the Portfolio Design System.
 
-Reference example: `Web/examples/studio-landing.html`
+Reference example: `Web/examples/studio-landing.html`  
+Component &amp; rules catalog: `Web/examples/00-web-component-catalog.html`
 
 ---
 
