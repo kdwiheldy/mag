@@ -634,10 +634,24 @@
       color: var(--text-secondary);
     }
 
+    .hero-copy,
+    .hero-stage,
+    .module-card,
+    .arch-card,
+    .link-tile {
+      min-width: 0;
+    }
+
+    .link-tile-sub,
+    .cli-code {
+      overflow-wrap: anywhere;
+    }
+
     @media (max-width: 1024px) {
       .hero-grid,
       .modules-grid,
-      .links-grid {
+      .links-grid,
+      .hero-stats {
         grid-template-columns: 1fr;
       }
       .arch-inner {
