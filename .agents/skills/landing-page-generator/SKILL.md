@@ -27,7 +27,10 @@ Component &amp; rules catalog: `Web/examples/00-web-component-catalog.html`
    - Main KPI numerals use `--font-display` (never `Geist Mono`), reserving `--font-mono` for pills, tags, paths, and CLI snippets.
 3. **Icons (Phosphor Bold):**
    - Include `Posters/scripts/phosphor-icons.js` and `Posters/scripts/poster-icons.js`, and use `[data-ph="<name>"]` (always `bold` variant, `#242529`, `#FFFFFF`, or `--primary`).
-4. **Responsive Layout:**
+4. **Accessibility & Interactive States (MANDATORY):**
+   - Buttons MUST be semantic `<button type="button">` or `<a href="...">` elements (never static `<span>`s), with crisp `:hover`, `:active` press (`translateY(1px) scale(0.98)`), and high-contrast `:focus-visible` outlines.
+   - Use `<nav aria-label="...">` landmarks, `aria-hidden="true"` on decorative icons/dots, `aria-live="polite"` for interactive status updates, and `@media (prefers-reduced-motion: reduce)`.
+5. **Responsive Layout:**
    - Desktop container `max-width: 1280px` (`padding: 0 28px`), collapsing cleanly to single-column stacks below `1024px`.
 5. **Optional Peer Skills (Only If Content Needs Them):**
    - **App Screenshots:** If the landing page showcases app UI, invoke `device-mockups` (`DeviceMockups/compose-device.mjs` or official Apple bezels in `DeviceMockups/framer/dist/bezels/`).

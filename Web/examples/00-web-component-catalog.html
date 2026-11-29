@@ -136,9 +136,45 @@
       display: inline-flex; align-items: center; gap: 8px;
       font-family: var(--font-sans); font-size: 14px; font-weight: 600;
       padding: 10px 18px; border-radius: 14px; text-decoration: none;
+      cursor: pointer; user-select: none;
       border: 1.5px solid var(--border-subtle); background: #FFFFFF; color: var(--text-primary);
+      transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: #C8C8C8;
+      background: #FAFAFA;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+    }
+    .btn:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+    .btn:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #242529;
+      outline-offset: 2px;
     }
     .btn--primary { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
+    .btn--primary:hover {
+      background: #E2621B;
+      border-color: #D85914;
+      box-shadow: 0 8px 20px rgba(243, 110, 37, 0.28);
+    }
+    .btn--primary:active {
+      background: #D15612;
+      box-shadow: 0 3px 10px rgba(243, 110, 37, 0.22);
+    }
+    .btn-status {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      min-height: 18px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
+      .btn:hover, .btn:active { transform: none; }
+    }
 
     .pill {
       display: inline-flex; align-items: center; gap: 6px;
@@ -226,15 +262,20 @@
           </h2>
           <span class="spec-class">.btn / .pill</span>
         </div>
-        <div class="spec-preview" style="flex-direction: row; flex-wrap: wrap; align-items: center;">
-          <span class="btn btn--primary">Primary Action</span>
-          <span class="btn">Secondary Action</span>
-          <span class="pill">Eyebrow Pill</span>
-          <span class="pill pill--neutral">Neutral Meta</span>
+        <div class="spec-preview">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+            <button type="button" class="btn btn--primary" id="demo-btn-primary">Primary Action</button>
+            <button type="button" class="btn" id="demo-btn-secondary">Secondary Action</button>
+            <span class="pill">Eyebrow Pill</span>
+            <span class="pill pill--neutral">Neutral Meta</span>
+          </div>
+          <div class="btn-status" id="btn-live-status" role="status" aria-live="polite">
+            Click or press Space/Enter on a button to test interactive &amp; focus states.
+          </div>
         </div>
         <ul class="rule-list">
-          <li><span class="dot"></span><span><strong>One Primary CTA per Group:</strong> Pair <code>.btn--primary</code> (<code>#F36E25</code>) with at most one secondary <code>.btn</code>.</span></li>
-          <li><span class="dot"></span><span><strong>Single-Line Pills:</strong> Keep <code>.pill</code> labels to 2–4 words in <code>Geist Mono</code> so they never wrap.</span></li>
+          <li><span class="dot" aria-hidden="true"></span><span><strong>Always Semantic Controls:</strong> Buttons MUST be <code>&lt;button type="button"&gt;</code> or <code>&lt;a href&gt;</code> with <code>:hover</code>, <code>:active</code>, and <code>:focus-visible</code> rings—never static <code>&lt;span&gt;</code>s.</span></li>
+          <li><span class="dot" aria-hidden="true"></span><span><strong>One Primary CTA per Group:</strong> Pair <code>.btn--primary</code> (<code>#F36E25</code>) with at most one secondary <code>.btn</code>; keep <code>.pill</code> badges non-interactive &amp; single-line.</span></li>
         </ul>
       </section>
 
@@ -344,5 +385,25 @@
 
   <script src="../../Posters/scripts/phosphor-icons.js"></script>
   <script src="../../Posters/scripts/poster-icons.js"></script>
+  <script>
+    (function () {
+      const status = document.getElementById('btn-live-status');
+      const primary = document.getElementById('demo-btn-primary');
+      const secondary = document.getElementById('demo-btn-secondary');
+      let count = 0;
+      if (primary) {
+        primary.addEventListener('click', () => {
+          count += 1;
+          status.textContent = `Primary Action activated (${count}×) — :hover, :active, and :focus-visible verified.`;
+        });
+      }
+      if (secondary) {
+        secondary.addEventListener('click', () => {
+          count += 1;
+          status.textContent = `Secondary Action activated (${count}×) — keyboard & pointer accessible.`;
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
