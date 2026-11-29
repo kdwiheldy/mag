@@ -239,6 +239,7 @@ http
   .listen(port, '127.0.0.1', () => {
     console.log(`Unified Marketing Studio server running at http://127.0.0.1:${port}/`);
     console.log(`  - Layout Editor:        http://127.0.0.1:${port}/DeviceMockups/layout-editor.html`);
+    console.log(`  - Landing Page Example: http://127.0.0.1:${port}/Web/examples/studio-landing.html`);
     console.log(`  - Architecture Study:   http://127.0.0.1:${port}/ArchitectureDiagrams/slide63-study.html`);
     console.log(`  - Portrait Template:    http://127.0.0.1:${port}/Posters/template-social-portrait.html`);
     console.log(`  - Square Template:      http://127.0.0.1:${port}/Posters/template-social-square.html`);
