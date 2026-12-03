@@ -519,10 +519,88 @@ async function composeToPng(spec, opts) {
     const page = await context.newPage();
     await page.goto(`${origin}/render.html`);
     await page.waitForFunction(() => typeof window.renderSpec === "function");
-    await page.evaluate((s) => window.renderSpec(s), resolved);
+
+    // Apply per-slot edgeBleed / safeInset padding in-browser before rendering
+    const preppedSpec = await page.evaluate(async (s) => {
+      async function padEdgeBleed(dataUri, bx, by) {
+        if (!dataUri || (bx <= 0 && by <= 0)) return dataUri;
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement("canvas");
+            c.width = img.naturalWidth + bx * 2;
+            c.height = img.naturalHeight + by * 2;
+            const ctx = c.getContext("2d");
+            // Center image
+            ctx.drawImage(img, bx, by);
+            // Replicate 1px edge strips for bleed
+            if (by > 0) {
+              ctx.drawImage(img, 0, 0, img.naturalWidth, 1, bx, 0, img.naturalWidth, by);
+              ctx.drawImage(img, 0, img.naturalHeight - 1, img.naturalWidth, 1, bx, by + img.naturalHeight, img.naturalWidth, by);
+            }
+            if (bx > 0) {
+              ctx.drawImage(img, 0, 0, 1, img.naturalHeight, 0, by, bx, img.naturalHeight);
+              ctx.drawImage(img, img.naturalWidth - 1, 0, 1, img.naturalHeight, bx + img.naturalWidth, by, bx, img.naturalHeight);
+            }
+            if (bx > 0 && by > 0) {
+              ctx.drawImage(img, 0, 0, 1, 1, 0, 0, bx, by);
+              ctx.drawImage(img, img.naturalWidth - 1, 0, 1, 1, bx + img.naturalWidth, 0, bx, by);
+              ctx.drawImage(img, 0, img.naturalHeight - 1, 1, 1, 0, by + img.naturalHeight, bx, by);
+              ctx.drawImage(img, img.naturalWidth - 1, img.naturalHeight - 1, 1, 1, bx + img.naturalWidth, by + img.naturalHeight, bx, by);
+            }
+            resolve(c.toDataURL("image/png"));
+          };
+          img.onerror = () => resolve(dataUri);
+          img.src = dataUri;
+        });
+      }
+
+      const slots = await Promise.all(
+        s.slots.map(async (slot) => {
+          if (!slot.screenshot) return slot;
+          const eb = slot.edgeBleed ?? slot.safeInset;
+          if (!eb) return slot;
+          const bx = typeof eb === "number" ? eb : Number(eb.x || 0);
+          const by = typeof eb === "number" ? eb : Number(eb.y || 0);
+          return { ...slot, screenshot: await padEdgeBleed(slot.screenshot, bx, by) };
+        })
+      );
+      return {
+        ...s,
+        background: s.background?.type === "transparent" ? { type: "white" } : s.background,
+        slots
+      };
+    }, resolved);
+
+    await page.evaluate((s) => window.renderSpec(s), preppedSpec);
+    const isTransparent = spec.background?.type === "transparent";
+    if (isTransparent) {
+      await page.evaluate(() => {
+        const st = document.querySelector("[data-stage]");
+        if (st) st.style.background = "transparent";
+        document.body.style.background = "transparent";
+      });
+    }
     const stage = page.locator("[data-stage]");
     await stage.waitFor({ state: "visible" });
-    const png = await stage.screenshot({ type: "png" });
+    const png = await stage.screenshot({ type: "png", omitBackground: isTransparent });
+    if (spec.format === "webp") {
+      const q = Math.min(100, Math.max(1, Number(spec.quality ?? 88))) / 100;
+      const webpDataUrl = await page.evaluate(async ({ b64, q }) => {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement("canvas");
+            c.width = img.naturalWidth;
+            c.height = img.naturalHeight;
+            c.getContext("2d").drawImage(img, 0, 0);
+            resolve(c.toDataURL("image/webp", q));
+          };
+          img.src = "data:image/png;base64," + b64;
+        });
+      }, { b64: png.toString("base64"), q });
+      return Buffer.from(webpDataUrl.split(",")[1], "base64");
+    }
     return png;
   } finally {
     await browser.close();
@@ -597,39 +675,74 @@ var specShape = {
   layoutId: z.string(),
   canvas: z.object({ width: z.number(), height: z.number() }),
   background: z.object({
-    type: z.enum(["white", "color", "image"]),
+    type: z.enum(["white", "color", "image", "transparent"]),
     color: z.string().optional(),
     image: z.string().optional().describe("File path or data URI.")
   }),
   slots: z.array(
     z.object({
       screenshot: z.string().optional().describe("File path or data URI."),
+      edgeBleed: z.union([z.number(), z.object({ x: z.number(), y: z.number() })]).optional(),
+      safeInset: z.number().optional(),
       hiddenAccessories: z.array(z.string()).optional(),
       lightAccessories: z.boolean().optional()
     })
   ).describe("Per-frame content, indexed to the layout\u2019s frames (bezel is locked by the layout)."),
-  exportScale: z.union([z.literal(1), z.literal(2), z.literal(4)])
+  exportScale: z.union([z.literal(1), z.literal(2), z.literal(4)]),
+  allowOverflow: z.boolean().optional(),
+  format: z.enum(["png", "webp"]).optional(),
+  quality: z.number().optional()
 };
 server.registerTool(
   "compose",
   {
     title: "Compose a framed image",
-    description: "Renders a CompositionSpec (a layout + per-frame screenshots + background + export scale) to a PNG and saves it to `out`. Bezel visibility is locked per slot in layouts.json.",
+    description: "Renders a CompositionSpec (a layout + per-frame screenshots + background + export scale) to PNG/WebP and saves it to `out`. Bezel visibility is locked per slot in layouts.json.",
     inputSchema: { spec: z.object(specShape), out: z.string() }
   },
   async ({ spec, out }) => {
     const store = readLayoutsStore();
     const layout = store.find((l) => l.id === spec.layoutId) ?? store[0];
     const customDevices = Object.fromEntries(readDevicesStore().map((d) => [d.id, d]));
-    const enrichedSpec = { ...spec, customLayout: layout, customDevices };
-    const png = await composeToPng(enrichedSpec, { distDir: DIST_DIR });
+
+    // Bounds check: frames[].width is inner screen width; verify outer bezel fits inside canvas
+    if (!spec.allowOverflow && layout && Array.isArray(layout.frames)) {
+      const cw = spec.canvas.width;
+      const ch = spec.canvas.height;
+      const scaleX = cw / (layout.intrinsicWidth || cw);
+      const scaleY = ch / (layout.intrinsicHeight || ch);
+      for (let i = 0; i < layout.frames.length; i++) {
+        const f = layout.frames[i];
+        const dev = customDevices[f.deviceId] ?? getDevice(f.deviceId);
+        if (!dev) continue;
+        const hasBezel = dev.kind !== "icon" && dev.kind !== "shape" && f.showDeviceFrame !== false;
+        const screenW = f.width;
+        const screenH = screenW * (dev.screenH / dev.screenW);
+        const overallW = hasBezel && dev.screenRect?.w ? screenW * (dev.frameNativeW / dev.screenRect.w) : screenW;
+        const overallH = hasBezel && dev.screenRect?.h ? screenH * (dev.frameNativeH / dev.screenRect.h) : screenH;
+        const rad = ((f.rotation || 0) * Math.PI) / 180;
+        const bbW = (Math.abs(overallW * Math.cos(rad)) + Math.abs(overallH * Math.sin(rad))) * scaleX;
+        const bbH = (Math.abs(overallW * Math.sin(rad)) + Math.abs(overallH * Math.cos(rad))) * scaleY;
+        const cx = f.x * scaleX;
+        const cy = f.y * scaleY;
+        if (cx - bbW / 2 < -2 || cy - bbH / 2 < -2 || cx + bbW / 2 > cw + 2 || cy + bbH / 2 > ch + 2) {
+          throw new Error(
+            `Frame #${i + 1} (${f.deviceId}) outer bezel (${Math.round(bbW)}\xD7${Math.round(bbH)}px at center ${Math.round(cx)},${Math.round(cy)}) exceeds ${cw}\xD7${ch} canvas. Remember frames[].width (${f.width}) is inner screen width, not overall bezel width. Reduce frame width, expand canvas, or set allowOverflow: true.`
+          );
+        }
+      }
+    }
+
+    const outFormat = spec.format ?? (out.toLowerCase().endsWith(".webp") ? "webp" : "png");
+    const enrichedSpec = { ...spec, format: outFormat, customLayout: layout, customDevices };
+    const buf = await composeToPng(enrichedSpec, { distDir: DIST_DIR });
     fs3.mkdirSync(path3.dirname(out), { recursive: true });
-    fs3.writeFileSync(out, png);
+    fs3.writeFileSync(out, buf);
     return {
       content: [
         {
           type: "text",
-          text: `Composed ${spec.layoutId} \u2192 ${out} (${png.length} bytes, ${spec.canvas.width * spec.exportScale}\xD7${spec.canvas.height * spec.exportScale}px)`
+          text: `Composed ${spec.layoutId} \u2192 ${out} (${buf.length} bytes, ${outFormat.toUpperCase()}, ${spec.canvas.width * spec.exportScale}\xD7${spec.canvas.height * spec.exportScale}px)`
         }
       ]
     };

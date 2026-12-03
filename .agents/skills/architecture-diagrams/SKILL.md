@@ -2,29 +2,50 @@
 name: architecture-diagrams
 description: >-
   Create standalone Slide 63-style system architecture and data-flow diagrams,
-  or embed them inside posters and social carousels (ArchitectureDiagrams/).
+  or pre-rendered high-DPI light/dark diagrams with lightbox for responsive
+  websites (ArchitectureDiagrams/).
 ---
 
 # Architecture & Pipeline Diagrams (`ArchitectureDiagrams/`)
 
-Use this skill whenever the user asks for a **standalone architecture/pipeline diagram** OR when a poster/carousel genuinely needs a **system architecture or data-flow diagram**.
+Use this skill whenever the user asks for a **standalone architecture/pipeline diagram** OR when a poster, carousel, or website genuinely needs a **system architecture or data-flow diagram**.
 
 Reference study: `ArchitectureDiagrams/slide63-study.html`  
+Dynamic wire helper: `ArchitectureDiagrams/arch-wires.js`  
 Shared CSS primitives: `Posters/styles/poster-system.css`
 
 ---
 
-## 1. Visual Rules (Slide 63 Standard)
+## 1. Two Delivery Modes
+
+1. **Standalone Slide Mode (Inline HTML):**
+   - Used inside fixed-resolution `3840×2160` posters or `ArchitectureDiagrams/slide63-study.html`.
+   - Uses `.arch-canvas` dashed border, optional column captions, and fixed grid coordinates.
+2. **Web-Embedded Mode (Pre-Rendered High-DPI Image + Lightbox):**
+   - **Never** embed raw CSS-grid architecture diagrams inline inside fluid responsive websites—column compression breaks protocol chips and orthogonal wires.
+   - Instead, render the diagram offscreen in headless Chromium at `2x` (`2200×960` → WebP) in **both Light and Dark themes** (`[data-theme="dark"]`), embed `<img data-light="..." data-dark="...">` inside a clean card, and pair with an accessible click-to-expand lightbox.
+   - **Web-Embedded Clean Canvas Rule:** Omit the outermost dashed `.arch-canvas` border (`.arch-canvas--clean`) and redundant top column captions when exporting for a web section that already has HTML headings/borders.
+
+---
+
+## 2. Visual & Topology Rules (Slide 63 Standard)
 
 1. **Distinct Card & Tile Surfaces:**
-   - Outer zone cards (`.arch-box`, `.arch-box--glow`) use `#F7F7F7` (`border: 1.5px solid #E6E6E6`, `border-radius: 28px`, `padding: 24px 26px`).
-   - Every item inside a zone card (`.arch-tile` — including a single centered item like `Object Detection` inside `AI Processor`) MUST use a distinct `#FFFFFF` surface (`border: 1px solid #ECECEC`, `border-radius: 18px`) so it never blends into the card background.
-   - Optional badges (`.arch-opt-pill`) use `#EAEAEA` with `#4A4C52` `Geist Mono`.
-2. **Equal-Height, Full-Width Tiles:**
-   - Use `.arch-tile-grid` (`grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; align-content: stretch;`).
-   - Full-row tiles (`.arch-tile--span2`) MUST span `100%` width (`grid-column: 1 / -1; width: 100%;`), and every tile in the grid shares the exact same height.
-3. **Phosphor Bold Icons:**
-   - Always render node/tile icons with Phosphor **`bold`** via `data-ph="<name>"` (`data-color="#242529"` or `data-color="#F36E25"`), hydrated by `Posters/scripts/poster-icons.js` + `Posters/scripts/phosphor-icons.js`.
-4. **Dashed Connectors with Filled Triangle Arrowheads:**
-   - Every connection between zones/stages MUST use dashed lines (`stroke="#B0B3B8" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"`), a centered `.arch-proto-chip` (`RTSP`, `HTTPS`, `MODBUS`, `gRPC`, etc.), and a **filled triangle arrowhead** (`<polygon points="..." fill="#888C94"/>`) — never open chevrons or disconnected floating boxes.
-   - For multi-source merges (e.g. `Camera ×3 → RTSP`) or sub-bus branches (e.g. `Controller Layer ↕ MODBUS → [Relay | Actuator | Sensor]`), use `.arch-merge-bus` and `.arch-v-branch` with orthogonal dashed SVG lines.
+   - Light: `#F7F7F7` zone cards (`.arch-box`, `.arch-box--glow`) with `#FFFFFF` inner tiles (`.arch-tile`).
+   - Dark (`[data-theme="dark"]`): `#1B1A1A` zone cards with `#272626` inner tiles and `#4A4C52` / `#888C94` strokes.
+   - Single centered items (like `Object Detection` inside `AI Processor`) MUST still sit inside `#FFFFFF` (or `#272626` dark) `.arch-tile` so they never blend into the card.
+2. **Semantic 10%-Tint Pills:**
+   - `.arch-pill--primary` (`10%` `--primary` tint + solid `--primary` text for *Core*), `.arch-pill--warning` (amber for *Standalone*), `.arch-pill--neutral` (`#EAEAEA` / `#2E2D2D` for *Optional* / *Extension*).
+3. **Equal-Height, Full-Width Tiles & Centered Extension Topology:**
+   - `.arch-tile-grid` (`grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr;`) ensures all tiles match height, and `.arch-tile--span2` spans `100%` width.
+   - When an optional extension module (e.g., `AI Processor`) sits below two side-by-side primary modules (`Controller` + `Logger`), keep it at **single-column width centered underneath** (never stretched 100% across both columns) with orthogonal arrows linking up to both parent modules.
+4. **Phosphor Bold Icons:**
+   - Always render icons with Phosphor **`bold`** (`data-ph="<name>"`, `Posters/scripts/poster-icons.js`).
+5. **Dynamic DOM-Measured SVG Wires (`ArchitectureDiagrams/arch-wires.js`):**
+   - For multi-parent or non-trivial topologies, include `arch-wires.js` and call `drawArchitectureWires({ container, svg, wires })` after `document.fonts.ready`. It measures actual `getBoundingClientRect()` edges and draws dashed orthogonal paths, centered `.arch-proto-chip` pills, and **filled triangle arrowheads** (`<polygon>`).
+
+---
+
+## 3. Running from an External Product Repo
+
+Reference `/Users/kdwiheldy/Documents/Marketing/ArchitectureDiagrams/arch-wires.js` and `/Users/kdwiheldy/Documents/Marketing/Posters/styles/poster-system.css` when rendering offscreen in headless Chromium to export light/dark WebP diagrams for your site's `assets/`.

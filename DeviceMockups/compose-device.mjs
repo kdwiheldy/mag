@@ -23,6 +23,8 @@ function parseArgs(argv) {
     if (a === '--list') args.list = true;
     else if (a === '--spec' && argv[i + 1]) args.spec = argv[++i];
     else if (a === '--out' && argv[i + 1]) args.out = argv[++i];
+    else if (a === '--format' && argv[i + 1]) args.format = argv[++i];
+    else if (a === '--quality' && argv[i + 1]) args.quality = Number(argv[++i]);
   }
   return args;
 }
@@ -101,11 +103,13 @@ if (args.list) {
   console.log(res?.content?.[0]?.text || JSON.stringify(res, null, 2));
 } else if (args.spec && args.out) {
   const spec = JSON.parse(fs.readFileSync(path.resolve(args.spec), 'utf8'));
+  if (args.format) spec.format = args.format;
+  if (args.quality) spec.quality = args.quality;
   const out = path.resolve(args.out);
   const res = await callMcpTool('compose', { spec, out });
   console.log(res?.content?.[0]?.text || JSON.stringify(res, null, 2));
 } else {
-  console.error('Usage:\n  node Posters/scripts/compose-device.mjs --list\n  node Posters/scripts/compose-device.mjs --spec <spec.json> --out <out.png>');
+  console.error('Usage:\n  node DeviceMockups/compose-device.mjs --list\n  node DeviceMockups/compose-device.mjs --spec <spec.json> --out <out.png|out.webp> [--format webp] [--quality 88]');
   process.exit(1);
 }
 

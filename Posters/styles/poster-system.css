@@ -1372,6 +1372,53 @@ body {
   background: #EAEAEA;
 }
 
+/* Semantic 10%-tint status pills for architecture modules */
+.arch-pill--primary {
+  background: rgba(243, 110, 37, 0.10);
+  color: var(--primary);
+}
+.arch-pill--warning {
+  background: rgba(251, 201, 102, 0.22);
+  color: #9A6400;
+}
+.arch-pill--neutral {
+  background: #EAEAEA;
+  color: #4A4C52;
+}
+
+/* Clean web-embedded architecture canvas (no outer dashed border) */
+.arch-canvas--clean {
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+
+/* Dark Mode tokens for exported architecture diagrams */
+[data-theme="dark"] .arch-box,
+[data-theme="dark"] .arch-box--glow {
+  background: #1B1A1A;
+  border-color: #2E2D2D;
+}
+[data-theme="dark"] .arch-box--glow {
+  border-color: var(--primary);
+}
+[data-theme="dark"] .arch-tile,
+[data-theme="dark"] .arch-pill-node,
+[data-theme="dark"] .arch-proto-chip {
+  background: #272626;
+  border-color: #363535;
+  color: #F3F3F5;
+}
+[data-theme="dark"] .arch-box-title,
+[data-theme="dark"] .arch-tile-label {
+  color: #E4E4E7;
+}
+[data-theme="dark"] .arch-opt-pill,
+[data-theme="dark"] .arch-pill--neutral {
+  background: #2E2D2D;
+  color: #B0B3B8;
+}
+
 .arch-tile-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;

@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Web Component Catalog &amp; Usage Rules — Portfolio Design System</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('studio-theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (_) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -11,13 +20,56 @@
     :root {
       --bg-page: #FFFFFF;
       --bg-card: #F7F7F7;
+      --bg-surface: #FFFFFF;
       --text-primary: #242529;
       --text-secondary: #606363;
       --primary: #F36E25;
       --primary-tint: rgba(243, 110, 37, 0.10);
       --border-subtle: #E8E8E8;
+      --border-inner: #ECECEC;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #111010;
+      --bg-card: #1B1A1A;
+      --bg-surface: #272626;
+      --text-primary: #F4F4F5;
+      --text-secondary: #A1A1AA;
+      --border-subtle: #2E2D2D;
+      --border-inner: #363535;
+    }
+
+    [data-theme="dark"] .spec-preview,
+    [data-theme="dark"] .stat-mini,
+    [data-theme="dark"] .accent-card-inner,
+    [data-theme="dark"] .spec-class,
+    [data-theme="dark"] .pill--neutral,
+    [data-theme="dark"] .stage-dashed,
+    [data-theme="dark"] .btn:not(.btn--primary) {
+      background: var(--bg-surface);
+      border-color: var(--border-inner);
+      color: var(--text-primary);
+    }
+    [data-theme="dark"] .accent-card-demo strong { color: #111010; }
+
+    /* Interactive Switcher Demos */
+    .tab-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .tab-pill {
+      font-family: var(--font-sans); font-size: 13px; font-weight: 600;
+      padding: 8px 16px; border-radius: 999px; cursor: pointer;
+      border: 1.5px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-secondary);
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .tab-pill[aria-selected="true"] {
+      background: var(--primary); border-color: var(--primary); color: #FFFFFF;
+    }
+    .tab-stage {
+      aspect-ratio: 16 / 9; width: 100%; border-radius: 16px;
+      border: 1.5px dashed #CFCFCF; background: var(--bg-card);
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      font-family: var(--font-mono); font-size: 13px; color: var(--text-secondary);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -245,10 +297,16 @@
           <p class="header-sub">landing-page-generator • Reference Spec for Agents (Web/examples/studio-landing.html)</p>
         </div>
       </div>
-      <a class="btn btn--primary" href="studio-landing.html">
-        <span class="ph-icon" data-ph="arrow-up-right" data-color="#FFFFFF"></span>
-        <span>View Live Example</span>
-      </a>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle dark mode">
+          <span class="ph-icon" data-ph="moon" data-color="#F36E25"></span>
+          <span>Theme</span>
+        </button>
+        <a class="btn btn--primary" href="studio-landing.html">
+          <span class="ph-icon" data-ph="arrow-up-right" data-color="#FFFFFF"></span>
+          <span>View Live Example</span>
+        </a>
+      </div>
     </header>
 
     <div class="catalog-grid">
@@ -379,6 +437,28 @@
           <li><span class="dot"></span><span><strong>Hero Headline Orphan Rule:</strong> Multi-line hero titles must place at least <strong>3 words</strong> on the final line.</span></li>
         </ul>
       </section>
+      <!-- 6. Interactive Switcher & Zero-Shift Stage -->
+      <section class="spec-card spec-card--full">
+        <div class="spec-head">
+          <h2 class="spec-title">
+            <span class="ph-icon" data-ph="sliders-horizontal" data-color="#F36E25"></span>
+            <span>6. Hero Capability Switcher &amp; Split-Card Surface Showcase</span>
+          </h2>
+          <span class="spec-class">.tab-row / .tab-stage</span>
+        </div>
+        <div class="spec-preview">
+          <div class="tab-stage" id="demo-tab-stage">Showing: Controller View (16:9 locked aspect-ratio — 0px shift)</div>
+          <div class="tab-row" role="tablist" aria-label="Demo surface switcher">
+            <button type="button" class="tab-pill" role="tab" aria-selected="true" data-stage-label="Controller View (16:9 locked aspect-ratio — 0px shift)">Controller</button>
+            <button type="button" class="tab-pill" role="tab" aria-selected="false" data-stage-label="AI Detection Overlay (16:9 locked aspect-ratio — 0px shift)">AI Detection</button>
+            <button type="button" class="tab-pill" role="tab" aria-selected="false" data-stage-label="Mobile Alert Feed (16:9 locked aspect-ratio — 0px shift)">Mobile Feed</button>
+          </div>
+        </div>
+        <ul class="rule-list">
+          <li><span class="dot" aria-hidden="true"></span><span><strong>Zero-Shift Aspect Lock:</strong> Every image/capture across tabs MUST share identical pixel dimensions and <code>aspect-ratio</code> so switching tabs causes <code>0px</code> vertical jump.</span></li>
+          <li><span class="dot" aria-hidden="true"></span><span><strong>3-Col Centered Nav + Scroll-CTA + Full-Width Footer:</strong> Use <code>grid-template-columns: 1fr auto 1fr</code> for centered desktop links, reveal <code>#nav-pilot-cta</code> via <code>IntersectionObserver</code> when hero CTAs scroll away, and place <code>&lt;footer&gt;</code> outside <code>&lt;main&gt;</code>.</span></li>
+        </ul>
+      </section>
     </div>
   </div>
 
@@ -402,6 +482,24 @@
           status.textContent = `Secondary Action activated (${count}×) — keyboard & pointer accessible.`;
         });
       }
+
+      const toggle = document.getElementById('theme-toggle');
+      if (toggle) {
+        toggle.addEventListener('click', () => {
+          const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', cur);
+          try { localStorage.setItem('studio-theme', cur); } catch (_) {}
+        });
+      }
+
+      const stage = document.getElementById('demo-tab-stage');
+      document.querySelectorAll('.tab-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-pill').forEach((b) => b.setAttribute('aria-selected', 'false'));
+          btn.setAttribute('aria-selected', 'true');
+          if (stage) stage.textContent = 'Showing: ' + btn.getAttribute('data-stage-label');
+        });
+      });
     })();
   </script>
 </body>

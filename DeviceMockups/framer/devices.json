@@ -176,15 +176,15 @@
     "kind": "tablet",
     "screenW": 2753,
     "screenH": 2063,
-    "cornerRadiusFrac": 0.024,
+    "cornerRadiusFrac": 0.018,
     "frameImage": "/bezels/ipad-pro-m5-13-landscape.png",
     "frameNativeW": 1800,
     "frameNativeH": 1380,
     "screenRect": {
-      "x": 74,
-      "y": 71,
-      "w": 1652,
-      "h": 1238
+      "x": 76,
+      "y": 73,
+      "w": 1648,
+      "h": 1234
     },
     "bezelFrac": 0.02,
     "accessories": []
@@ -347,7 +347,7 @@
     "kind": "desktop",
     "screenW": 4480,
     "screenH": 2519,
-    "cornerRadiusFrac": 0.0,
+    "cornerRadiusFrac": 0,
     "frameImage": "/bezels/imac-m4-24.png",
     "frameNativeW": 1800,
     "frameNativeH": 1532,
@@ -366,7 +366,7 @@
     "kind": "desktop",
     "screenW": 5118,
     "screenH": 2879,
-    "cornerRadiusFrac": 0.0,
+    "cornerRadiusFrac": 0,
     "frameImage": "/bezels/studio-display.png",
     "frameNativeW": 1800,
     "frameNativeH": 1387,
@@ -423,7 +423,7 @@
     "kind": "tv",
     "screenW": 3841,
     "screenH": 2159,
-    "cornerRadiusFrac": 0.0,
+    "cornerRadiusFrac": 0,
     "frameImage": "/bezels/apple-tv-4k.png",
     "frameNativeW": 1800,
     "frameNativeH": 1164,
@@ -434,6 +434,63 @@
       "h": 904
     },
     "bezelFrac": 0.02,
+    "accessories": []
+  },
+  {
+    "id": "touch-hmi",
+    "name": "Industrial Touch HMI (16:9)",
+    "kind": "desktop",
+    "screenW": 1280,
+    "screenH": 720,
+    "cornerRadiusFrac": 0.008,
+    "frameImage": "/bezels/touch-hmi.png",
+    "frameNativeW": 1440,
+    "frameNativeH": 860,
+    "screenRect": {
+      "x": 80,
+      "y": 70,
+      "w": 1280,
+      "h": 720
+    },
+    "bezelFrac": 0.02,
+    "accessories": []
+  },
+  {
+    "id": "browser",
+    "name": "Browser (Light macOS)",
+    "kind": "browser",
+    "screenW": 1560,
+    "screenH": 920,
+    "cornerRadiusFrac": 0.012,
+    "frameImage": "/bezels/browser.png",
+    "frameNativeW": 1680,
+    "frameNativeH": 1092,
+    "screenRect": {
+      "x": 60,
+      "y": 112,
+      "w": 1560,
+      "h": 920
+    },
+    "bezelFrac": 0,
+    "accessories": []
+  },
+  {
+    "id": "browser-dark",
+    "name": "Browser (Dark macOS)",
+    "kind": "browser",
+    "screenW": 1560,
+    "screenH": 920,
+    "cornerRadiusFrac": 0.012,
+    "frameImage": "/bezels/browser-dark.png",
+    "frameNativeW": 1680,
+    "frameNativeH": 1092,
+    "screenRect": {
+      "x": 60,
+      "y": 112,
+      "w": 1560,
+      "h": 920
+    },
+    "bezelFrac": 0,
     "accessories": []
   }
 ]

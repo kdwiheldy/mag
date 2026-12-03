@@ -549,5 +549,160 @@
         "showDeviceFrame": true
       }
     ]
+  },
+  {
+    "id": "hero-macbook-pro",
+    "label": "MacBook Pro Hero",
+    "intrinsicWidth": 2000,
+    "intrinsicHeight": 1360,
+    "purposes": [
+      "feature",
+      "detail"
+    ],
+    "summary": "A single MacBook Pro 14-inch.",
+    "guidance": "Spotlight a desktop web or macOS experience in a MacBook Pro frame.",
+    "locked": true,
+    "frames": [
+      {
+        "deviceId": "macbook-pro-m5-14",
+        "x": 1000,
+        "y": 680,
+        "width": 1440,
+        "rotation": 0,
+        "showDeviceFrame": true
+      }
+    ]
+  },
+  {
+    "id": "hero-ipad-pro-13",
+    "label": "iPad Pro 13 Hero",
+    "intrinsicWidth": 2000,
+    "intrinsicHeight": 1520,
+    "purposes": [
+      "feature",
+      "detail"
+    ],
+    "summary": "A single iPad Pro 13-inch in landscape.",
+    "guidance": "Spotlight a native iPadOS dashboard or HMI view in an iPad Pro 13-inch landscape frame.",
+    "locked": true,
+    "frames": [
+      {
+        "deviceId": "ipad-pro-m5-13-landscape",
+        "x": 1000,
+        "y": 760,
+        "width": 1652,
+        "rotation": 0,
+        "showDeviceFrame": true
+      }
+    ]
+  },
+  {
+    "id": "surface-apple-duo",
+    "label": "iPad Pro + iPhone 17 Pro Duo",
+    "intrinsicWidth": 2000,
+    "intrinsicHeight": 1400,
+    "purposes": [
+      "comparison",
+      "feature"
+    ],
+    "summary": "iPad Pro 13-inch landscape paired with an overlapping foreground iPhone 17 Pro.",
+    "guidance": "Showcase cross-device Apple continuity (iPadOS + iOS) on a 2000x1400 canvas.",
+    "locked": true,
+    "frames": [
+      {
+        "deviceId": "ipad-pro-m5-13-landscape",
+        "x": 810,
+        "y": 700,
+        "width": 1180,
+        "rotation": 0,
+        "showDeviceFrame": true
+      },
+      {
+        "deviceId": "iphone-17-pro",
+        "x": 1510,
+        "y": 775,
+        "width": 350,
+        "rotation": 0,
+        "showDeviceFrame": true
+      }
+    ]
+  },
+  {
+    "id": "surface-apple-trio",
+    "label": "MacBook Pro + iPad Pro + iPhone 17 Pro Trio",
+    "intrinsicWidth": 2000,
+    "intrinsicHeight": 1438,
+    "purposes": [
+      "comparison",
+      "feature"
+    ],
+    "summary": "MacBook Pro 14-inch on right, iPad Pro 13-inch on left sharing a level baseline, and iPhone 17 Pro centered in front.",
+    "guidance": "Showcase cross-device Apple continuity (macOS + iPadOS + iOS) on a 2000x1438 canvas.",
+    "locked": true,
+    "frames": [
+      {
+        "deviceId": "macbook-pro-m5-14",
+        "x": 1196,
+        "y": 719,
+        "width": 1080,
+        "rotation": 0,
+        "showDeviceFrame": true
+      },
+      {
+        "deviceId": "ipad-pro-m5-13-landscape",
+        "x": 518,
+        "y": 860,
+        "width": 740,
+        "rotation": 0,
+        "showDeviceFrame": true
+      },
+      {
+        "deviceId": "iphone-17-pro",
+        "x": 940,
+        "y": 884,
+        "width": 245,
+        "rotation": 0,
+        "showDeviceFrame": true
+      }
+    ]
+  },
+  {
+    "id": "apple-trio",
+    "label": "Apple Trio (MacBook + iPad + iPhone)",
+    "intrinsicWidth": 2000,
+    "intrinsicHeight": 1360,
+    "purposes": [
+      "hero",
+      "feature"
+    ],
+    "summary": "Balanced 3-device Apple hero composition: MacBook Pro back-right, iPad Pro mid-left, iPhone front-center.",
+    "guidance": "Use for multi-platform product hero showcases spanning desktop, tablet, and mobile.",
+    "locked": true,
+    "frames": [
+      {
+        "deviceId": "macbook-pro-m5-14",
+        "x": 1290,
+        "y": 610,
+        "width": 1060,
+        "rotation": 0,
+        "showDeviceFrame": true
+      },
+      {
+        "deviceId": "ipad-pro-m5-13-landscape",
+        "x": 540,
+        "y": 745,
+        "width": 760,
+        "rotation": 0,
+        "showDeviceFrame": true
+      },
+      {
+        "deviceId": "iphone-17-pro",
+        "x": 890,
+        "y": 880,
+        "width": 270,
+        "rotation": 0,
+        "showDeviceFrame": true
+      }
+    ]
   }
 ]
